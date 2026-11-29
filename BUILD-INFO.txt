@@ -1,0 +1,6 @@
+Build-Next web demo
+source: private main repository, branch m6-scripts, commit d943715 (2026-11-29)
+engine: build/web-release (Emscripten 7.0.1), unchanged
+page: index.html (phone page, bot plays: --walkthrough)
+mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
+checked: bot passes the level in Chromium (Pixel 7 emulation), 60 fps; mod: 14/14 enemies (native headless)
