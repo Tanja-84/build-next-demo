@@ -42,6 +42,7 @@
   </header>
   <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Управляет бот:
     он проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и отстреливается от врагов.
+    Можно посмотреть, как этот уровень сам собирается в редакторе карт с пустого листа.
     Лучше смотреть, повернув телефон горизонтально.</p>
 
   <div id="stage">
@@ -49,8 +50,11 @@
     <div class="overlay" id="menu">
       <button class="main" type="button" data-mode="slice">▶ Бот проходит уровень</button>
       <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
+      <button type="button" data-mode="build">▶ Уровень собирается сам</button>
       <p class="small">Мод добавляет нового врага — двуногого робота со своими спрайтами и
-        поведением на Lua, без пересборки движка. Звук включится после касания экрана.</p>
+        поведением на Lua, без пересборки движка. «Собирается сам» — редактор карт: робот рисует
+        комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
+        проходит собранный уровень. Звук включится после касания экрана.</p>
     </div>
     <div class="overlay" id="loading" hidden><b id="loadtext">Загрузка…</b></div>
     <div class="overlay" id="end" hidden>
@@ -71,8 +75,13 @@
     'use strict';
     var MODES = {
       slice:   { args: ['--walkthrough'], title: 'уровень «вертикальный срез»' },
-      strider: { args: ['--walkthrough', '--mod', '/mods/strider'], mod: 'strider', title: 'мод «Шагоход»' }
+      strider: { args: ['--walkthrough', '--mod', '/mods/strider'], mod: 'strider', title: 'мод «Шагоход»' },
+      /* журнал действий редактора (его пишет робот-пользователь при сборке движка); в конце —
+         F9: игра на собранной карте, а --walkthrough отдаёт её боту */
+      build:   { args: ['--edit', '--new-map', '--edit-macro', '/macro.txt', '--macro-speed', '4', '--walkthrough'],
+                 macro: 'slice.journal', title: 'редактор: уровень собирается с пустого листа' }
     };
+    var MODE = null;
     var $ = function (id) { return document.getElementById(id); };
 
     function finish(line) {
@@ -80,7 +89,7 @@
       var m = /walkthrough: (LEVEL DONE|NOT DONE) at tick (\d+), kills (\d+)\/(\d+), health (-?\d+)/.exec(line);
       if (!m) return;
       var t = Number(m[2]) / 60, mm = Math.floor(t / 60), ss = Math.floor(t % 60);
-      $('result').innerHTML = (m[1] === 'LEVEL DONE'
+      $('result').innerHTML = (MODE === 'build' ? 'Уровень собран в редакторе с пустого листа.<br>' : '') + (m[1] === 'LEVEL DONE'
         ? '<b>Уровень пройден</b> за ' + mm + ':' + String(ss).padStart(2, '0')
         : 'Бот не дошёл до выхода (' + mm + ':' + String(ss).padStart(2, '0') + ')') +
         '<br>врагов: ' + m[3] + ' из ' + m[4] + ' · здоровье ' + m[5];
@@ -89,6 +98,7 @@
 
     function start(mode) {
       var cfg = MODES[mode] || MODES.slice;
+      MODE = MODES[mode] ? mode : 'slice';
       $('menu').hidden = true;
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
@@ -97,6 +107,16 @@
         canvas: $('canvas'),
         arguments: cfg.args.slice(),
         preRun: [function () {
+          if (!cfg.macro) return;
+          Module.addRunDependency('macro');
+          fetch(cfg.macro).then(function (r) {
+            if (!r.ok) throw new Error(cfg.macro + ': HTTP ' + r.status);
+            return r.text();
+          }).then(function (t) {
+            Module.FS.writeFile('/macro.txt', t + '\nkey F9\n');      /* собрано — играть */
+          }).catch(function (e) { $('loadtext').textContent = 'Журнал не загрузился: ' + e.message; })
+            .then(function () { Module.removeRunDependency('macro'); });
+        }, function () {
           if (!cfg.mod) return;
           /* файлы мода — по списку mods/NAME/mod.txt — в виртуальную ФС до main() */
           Module.addRunDependency('mod');
@@ -116,7 +136,13 @@
           }).catch(function (e) { $('loadtext').textContent = 'Мод не загрузился: ' + e.message; })
             .then(function () { Module.removeRunDependency('mod'); });
         }],
-        print: function (t) { console.log(t); if (t.indexOf('[bn] walkthrough:') === 0) finish(t); },
+        print: function (t) {
+          console.log(t);
+          if (t.indexOf('[bn] walkthrough:') === 0) finish(t);
+          /* «[bn] editor macro done: 25 sectors, 158 walls, 45 sprites, 0 bad line(s), 0 refusal(s)» */
+          var e = /editor macro done: (\d+) sectors, (\d+) walls, (\d+) sprites/.exec(t);
+          if (e) $('mode').textContent = 'собрано: комнат ' + e[1] + ', стен ' + e[2] + ', объектов ' + e[3] + ' — играет бот';
+        },
         printErr: function (t) {
           console.error(t);
           if (/OpenGL|WebGL|GL:|cannot|failed/i.test(t)) $('loadtext').textContent = 'Не запустилось: ' + t + ' — нужен браузер с WebGL2 (свежий Chrome, Safari 15+, Firefox).';

@@ -1,6 +1,8 @@
 Build-Next web demo
-source: private main repository, branch m6-scripts, commit a5154dd (2026-11-29)
+source: private main repository, branch m7-editor, commit 05554df (2026-11-30)
 engine: build/web-release (Emscripten 7.0.1), unchanged
-page: index.html (phone page, bot plays: --walkthrough)
+slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
+page: index.html (phone page; bot plays: --walkthrough; editor mode: --edit --new-map --edit-macro --macro-speed 4)
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-checked: bot passes the level (12/12) and the mod map (14/14), native headless; page in Chromium (Pixel 7 emulation), 60 fps
+checked: editor builds the level from the journal (25 sectors, 158 walls, 45 sprites, 0 refusals), bot passes it (12/12);
+         bot passes the level and the mod map; page in Chromium (Pixel 7 emulation), no errors

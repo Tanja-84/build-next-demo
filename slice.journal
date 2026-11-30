@@ -1,0 +1,3709 @@
+# Build-Next editor journal
+view -1408 -4096 2286
+ptr 0 -6400
+key SPACE
+ptr 1408 -6400
+key SPACE
+ptr 1664 -6400
+key SPACE
+ptr 3072 -6400
+key SPACE
+ptr 3072 -5120
+key SPACE
+ptr 3072 -4608
+key SPACE
+ptr 3072 -3328
+key SPACE
+ptr 1152 -3328
+key SPACE
+ptr 896 -3328
+key SPACE
+ptr 0 -3328
+key SPACE
+ptr 0 -4864
+key SPACE
+ptr 0 -5120
+key SPACE
+ptr 0 -6400
+key SPACE
+wait 12
+ptr -3328 -5632
+key SPACE
+ptr -256 -5632
+key SPACE
+ptr -256 -5120
+key SPACE
+ptr -256 -4864
+key SPACE
+ptr -256 -3584
+key SPACE
+ptr -3328 -3584
+key SPACE
+ptr -3328 -5632
+key SPACE
+wait 12
+ptr 512 -9216
+key SPACE
+ptr 1280 -9216
+key SPACE
+ptr 1792 -9216
+key SPACE
+ptr 2560 -9216
+key SPACE
+ptr 2560 -6656
+key SPACE
+ptr 1664 -6656
+key SPACE
+ptr 1408 -6656
+key SPACE
+ptr 512 -6656
+key SPACE
+ptr 512 -9216
+key SPACE
+wait 12
+ptr -3328 -9216
+key SPACE
+ptr -1280 -9216
+key SPACE
+ptr -1280 -7168
+key SPACE
+ptr -3328 -7168
+key SPACE
+ptr -3328 -9216
+key SPACE
+wait 12
+ptr 0 0
+key SPACE
+ptr 896 0
+key SPACE
+ptr 1152 0
+key SPACE
+ptr 2048 0
+key SPACE
+ptr 2048 1536
+key SPACE
+ptr 0 1536
+key SPACE
+ptr 0 0
+key SPACE
+wait 12
+ptr 3328 -5632
+key SPACE
+ptr 4224 -5632
+key SPACE
+ptr 4480 -5632
+key SPACE
+ptr 5376 -5632
+key SPACE
+ptr 5376 -4096
+key SPACE
+ptr 3328 -4096
+key SPACE
+ptr 3328 -4608
+key SPACE
+ptr 3328 -5120
+key SPACE
+ptr 3328 -5632
+key SPACE
+wait 12
+ptr 3328 -7168
+key SPACE
+ptr 4224 -7168
+key SPACE
+ptr 4352 -7168
+key SPACE
+ptr 5376 -7168
+key SPACE
+ptr 5376 -5632
+key SPACE
+ptr 4480 -5632
+key SPACE
+ptr 4480 -5888
+key SPACE
+ptr 4224 -5888
+key SPACE
+ptr 4224 -5632
+key SPACE
+ptr 3328 -5632
+key SPACE
+ptr 3328 -7168
+key SPACE
+wait 12
+ptr -8192 -7680
+key SPACE
+ptr -7168 -7680
+key SPACE
+ptr -7168 -5120
+key SPACE
+ptr -8192 -5120
+key SPACE
+ptr -8192 -7680
+key SPACE
+wait 12
+ptr 768 -3072
+key SPACE
+ptr 896 -3072
+key SPACE
+ptr 1152 -3072
+key SPACE
+ptr 1280 -3072
+key SPACE
+ptr 1280 -256
+key SPACE
+ptr 1152 -256
+key SPACE
+ptr 896 -256
+key SPACE
+ptr 768 -256
+key SPACE
+ptr 768 -1664
+key SPACE
+ptr 768 -1920
+key SPACE
+ptr 768 -3072
+key SPACE
+wait 12
+ptr -2304 -5120
+key SPACE
+ptr -1280 -5120
+key SPACE
+ptr -1280 -4096
+key SPACE
+ptr -2304 -4096
+key SPACE
+ptr -2304 -5120
+key SPACE
+wait 12
+ptr -7168 -4096
+key SPACE
+ptr -8192 -4096
+key SPACE
+ptr -8192 -5120
+key SPACE
+ptr -7168 -5120
+key SPACE
+ptr -7168 -4096
+key SPACE
+wait 12
+ptr -8192 -8704
+key SPACE
+ptr -7168 -8704
+key SPACE
+ptr -7168 -7680
+key SPACE
+ptr -8192 -7680
+key SPACE
+ptr -8192 -8704
+key SPACE
+wait 12
+ptr -2816 -8704
+key SPACE
+ptr -1792 -8704
+key SPACE
+ptr -1792 -7680
+key SPACE
+ptr -2816 -7680
+key SPACE
+ptr -2816 -8704
+key SPACE
+wait 12
+ptr 1280 -8960
+key SPACE
+ptr 1792 -8960
+key SPACE
+ptr 1792 -7168
+key SPACE
+ptr 1280 -7168
+key SPACE
+ptr 1280 -8960
+key SPACE
+wait 12
+ptr -512 -2176
+key SPACE
+ptr 512 -2176
+key SPACE
+ptr 512 -1920
+key SPACE
+ptr 512 -1664
+key SPACE
+ptr 512 -1408
+key SPACE
+ptr -512 -1408
+key SPACE
+ptr -512 -2176
+key SPACE
+wait 12
+ptr 1280 -9728
+key SPACE
+ptr 1792 -9728
+key SPACE
+ptr 1792 -9216
+key SPACE
+ptr 1280 -9216
+key SPACE
+ptr 1280 -9728
+key SPACE
+wait 12
+ptr 3072 -5120
+key SPACE
+ptr 3328 -5120
+key SPACE
+ptr 3328 -4608
+key SPACE
+ptr 3072 -4608
+key SPACE
+ptr 3072 -5120
+key SPACE
+wait 12
+ptr 896 -256
+key SPACE
+ptr 1152 -256
+key SPACE
+ptr 1152 0
+key SPACE
+ptr 896 0
+key SPACE
+ptr 896 -256
+key SPACE
+wait 12
+ptr 512 -1920
+key SPACE
+ptr 768 -1920
+key SPACE
+ptr 768 -1664
+key SPACE
+ptr 512 -1664
+key SPACE
+ptr 512 -1920
+key SPACE
+wait 12
+ptr 896 -3328
+key SPACE
+ptr 1152 -3328
+key SPACE
+ptr 1152 -3072
+key SPACE
+ptr 896 -3072
+key SPACE
+ptr 896 -3328
+key SPACE
+wait 12
+ptr 2560 -3840
+key SPACE
+ptr 2816 -3840
+key SPACE
+ptr 2816 -3584
+key SPACE
+ptr 2560 -3584
+key SPACE
+ptr 2560 -3840
+key SPACE
+wait 12
+ptr 4224 -5888
+key SPACE
+ptr 4480 -5888
+key SPACE
+ptr 4480 -5632
+key SPACE
+ptr 4224 -5632
+key SPACE
+ptr 4224 -5888
+key SPACE
+wait 12
+ptr -256 -5120
+key SPACE
+ptr 0 -5120
+key SPACE
+ptr 0 -4864
+key SPACE
+ptr -256 -4864
+key SPACE
+ptr -256 -5120
+key SPACE
+wait 12
+ptr -1664 -7552
+key SPACE
+ptr -1408 -7552
+key SPACE
+ptr -1408 -7296
+key SPACE
+ptr -1664 -7296
+key SPACE
+ptr -1664 -7552
+key SPACE
+wait 12
+ptr 1408 -6656
+key SPACE
+ptr 1664 -6656
+key SPACE
+ptr 1664 -6400
+key SPACE
+ptr 1408 -6400
+key SPACE
+ptr 1408 -6656
+key SPACE
+wait 12
+ptr 1280 -4864
+key SPACE
+ptr 1792 -4864
+key SPACE
+ptr 1792 -5376
+key SPACE
+ptr 1280 -5376
+key SPACE
+ptr 1280 -4864
+key SPACE
+ptr 1536 -4867
+key DELETE ctrl
+wait 12
+wait 30
+view 448 3 2286
+ptr 448 3
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 1024 -253
+key TAB shift
+text 0
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 20
+key ENTER
+key ESC
+ptr 832 -3069
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+text 6
+key ENTER
+key DOWN
+text 6
+key ENTER
+key ESC
+ptr 640 -1917
+key TAB shift
+text 0
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 0 -2173
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32767
+key ENTER
+key ESC
+ptr 1024 -3325
+key TAB shift
+text 0
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 20
+key ENTER
+key ESC
+view 704 -6397 2286
+ptr 704 -6397
+key TAB shift
+text -24576
+key ENTER
+key DOWN
+key DOWN
+text 4
+key ENTER
+key DOWN
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 2688 -3837
+key TAB shift
+text -24576
+key ENTER
+key DOWN
+text -256
+key ENTER
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 36
+key ENTER
+key ESC
+ptr 3200 -5117
+key TAB shift
+text -12288
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 3776 -5629
+key TAB shift
+text -24576
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 4352 -5885
+key TAB shift
+text -24576
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 17
+key ENTER
+key ESC
+ptr 3776 -7165
+key TAB shift
+text -24576
+key ENTER
+key DOWN
+text -6144
+key ENTER
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr -128 -5117
+key TAB shift
+text -6144
+key ENTER
+key DOWN
+text -6144
+key ENTER
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 22
+key ENTER
+key DOWN
+text 50
+key ENTER
+key DOWN
+text 256
+key ENTER
+key ESC
+ptr -1792 -5629
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr -1792 -5117
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 34
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 1
+key ENTER
+key ESC
+view -7680 -5117 2286
+ptr -7680 -5117
+key TAB shift
+text 0
+key ENTER
+key DOWN
+text 16384
+key ENTER
+key DOWN
+text 34
+key ENTER
+key DOWN
+text 3
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+text 2
+key ENTER
+key ESC
+ptr -7680 -7677
+key TAB shift
+text 0
+key ENTER
+key DOWN
+text 16384
+key ENTER
+key DOWN
+text 34
+key ENTER
+key DOWN
+text 3
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+text 2
+key ENTER
+key ESC
+ptr -7680 -8701
+key TAB shift
+text 0
+key ENTER
+key DOWN
+text 16384
+key ENTER
+key DOWN
+text 34
+key ENTER
+key DOWN
+text 3
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+text 2
+key ENTER
+key ESC
+view -2304 -9213 2286
+ptr -2304 -9213
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr -2304 -8701
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 34
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr -1536 -7549
+key TAB shift
+key DOWN
+text -256
+key ENTER
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 36
+key ENTER
+key ESC
+ptr 1536 -6653
+key TAB shift
+text 0
+key ENTER
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 20
+key ENTER
+key DOWN
+key DOWN
+text 1
+key ENTER
+key ESC
+ptr 896 -9213
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 7
+key ENTER
+key ESC
+ptr 1536 -8957
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 35
+key ENTER
+key ESC
+ptr 1536 -9725
+key TAB shift
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 1
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text -1
+key ENTER
+key ESC
+view 1024 768 16384
+ptr 448 1
+key TAB
+text 7
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1024 1
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1600 1
+key TAB
+text 7
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2047 768
+key TAB
+text 7
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1024 1535
+key TAB
+text 7
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1 768
+key TAB
+text 7
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -128 65536
+ptr 1024 -255
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1151 -128
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1024 -1
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 897 -128
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 832 -3071 65536
+ptr 832 -3071
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1024 -3071
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1216 -3071 65536
+ptr 1216 -3071
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1279 -1664
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1216 -257 65536
+ptr 1216 -257
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1024 -257
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 832 -257 65536
+ptr 832 -257
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 769 -960
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 769 -1792
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 769 -2496
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+text 6
+key ENTER
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 640 -1792 65536
+ptr 640 -1919
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 767 -1792
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 640 -1665
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 513 -1792
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 0 -1792 32768
+ptr 0 -2175
+key TAB
+text 6
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 511 -2048
+key TAB
+text 6
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 511 -1792
+key TAB
+text 32
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 511 -1536
+key TAB
+text 6
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 0 -1409
+key TAB
+text 6
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -511 -1792
+key TAB
+text 6
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1024 -3200 65536
+ptr 1024 -3327
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1151 -3200
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1024 -3073
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 897 -3200
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 704 -6399
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -6399
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2368 -6399
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3071 -5760
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3071 -3968
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2112 -3329
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1024 -3329
+key TAB
+text 29
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 448 -3329
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1 -4096
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1 -4992
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1 -5760
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2688 -3583
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2817 -3712
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2688 -3841
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2559 -3712
+key TAB
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 2688 -3712 65536
+ptr 2688 -3839
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2815 -3712
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2688 -3585
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2561 -3712
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 3200 -4864 32768
+ptr 3200 -5119
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3327 -4864
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 3200 -4609
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3073 -4864
+key TAB
+text 5
+key ENTER
+key ESC
+view 4352 -4864 16384
+ptr 3776 -5631
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4352 -5631
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4928 -5631
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 5375 -4864
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4352 -4097
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3329 -4352
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 3329 -4864
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 3329 -5376
+key TAB
+text 5
+key ENTER
+key ESC
+view 4352 -5760 65536
+ptr 4352 -5887
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4479 -5760
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4352 -5633
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4225 -5760
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 4352 -6400 16384
+ptr 3776 -7167
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4288 -7167
+key TAB
+text 27
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 1
+key ENTER
+key DOWN
+text 50
+key ENTER
+key ESC
+ptr 4864 -7167
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 5375 -6400
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4928 -5633
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4481 -5760
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4352 -5889
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 4223 -5760
+key TAB
+text 39
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3776 -5633
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 3329 -6400
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -128 -4992 65536
+ptr -128 -5119
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1 -4992
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -128 -4865
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -255 -4992
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -1792 -4608 8192
+ptr -1792 -5631
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -257 -5376
+key TAB
+text 5
+key ENTER
+key ESC
+ptr -257 -4992
+key TAB
+text 31
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -257 -4224
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1792 -3585
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -3327 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1792 -4095
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1279 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1792 -5121
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2305 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -1792 -4608 16384
+ptr -1792 -5119
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1281 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1792 -4097
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2303 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -7680 -4608 16384
+ptr -7680 -5119
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7169 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7680 -4097
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -8191 -4608
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -7680 -6400 8192
+ptr -7680 -7679
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7169 -6400
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7680 -5121
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -8191 -6400
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -7680 -8192 16384
+ptr -7680 -8703
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7169 -8192
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -7680 -7681
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -8191 -8192
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -2304 -8192 8192
+ptr -2304 -9215
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1281 -8192
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2304 -7169
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -3327 -8192
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2304 -7679
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1791 -8192
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2304 -8705
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2817 -8192
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1536 -7295
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1407 -7424
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1536 -7553
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1665 -7424
+key TAB
+text 3
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -2304 -8192 16384
+ptr -2304 -8703
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1793 -8192
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2304 -7681
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -2815 -8192
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view -1536 -7424 65536
+ptr -1536 -7551
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1409 -7424
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1536 -7297
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr -1663 -7424
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1536 -6528 65536
+ptr 1536 -6655
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1663 -6528
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -6401
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1409 -6528
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 896 -9215
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -9215
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 2176 -9215
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2559 -7936
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 2112 -6657
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -6657
+key TAB
+text 30
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 960 -6657
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 513 -7936
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -7167
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 1793 -8064
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -8961
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 1279 -8064
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -8959
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 1791 -8064
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+ptr 1536 -7169
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 1281 -8064
+key TAB
+text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
+key ENTER
+key ESC
+view 1536 -9472 32768
+ptr 1536 -9727
+key TAB
+text 37
+key ENTER
+key ESC
+ptr 1791 -9472
+key TAB
+text 37
+key ENTER
+key ESC
+ptr 1536 -9217
+key TAB
+text 5
+key ENTER
+key ESC
+ptr 1281 -9472
+key TAB
+text 37
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1024 -1000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 4
+key ENTER
+key DOWN
+key DOWN
+text 12
+key ENTER
+key ESC
+view 640 -1792 65536
+ptr 640 -1792
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 13
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 640
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 600 -3800
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 2
+key ENTER
+key DOWN
+text 50
+key ENTER
+key DOWN
+text 150
+key ENTER
+key ESC
+view -1792 -4608 16384
+ptr -1792 -4608
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 90
+key ENTER
+key ESC
+view -7680 -4608 16384
+ptr -7680 -4608
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 90
+key ENTER
+key ESC
+view -2304 -8192 16384
+ptr -2304 -8192
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 91
+key ENTER
+key ESC
+view -7680 -8192 16384
+ptr -7680 -8192
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 91
+key ENTER
+key ESC
+view 2688 -3712 65536
+ptr 2688 -3712
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1536
+key ENTER
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 61
+key ENTER
+key ESC
+view -1536 -7424 65536
+ptr -1536 -7424
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1024
+key ENTER
+key DOWN
+key DOWN
+text 7
+key ENTER
+key DOWN
+text 61
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 2400 -7200
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 3
+key ENTER
+key DOWN
+text 82
+key ENTER
+key DOWN
+text 20
+key ENTER
+key ESC
+ptr 1536 -8064
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 25
+key ENTER
+key DOWN
+text 32768
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1536
+key ENTER
+key DOWN
+key DOWN
+text 24
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 256
+key ENTER
+key ESC
+ptr 2400 -6900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 14
+key ENTER
+key DOWN
+text 256
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1024 -2500
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 500 -5900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+ptr 2600 -5900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+ptr 1536 -4000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 60
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 4352 -4864 16384
+ptr 4900 -4500
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1024
+key ENTER
+key ESC
+view 4352 -6400 16384
+ptr 4800 -6800
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 60
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view -1792 -4608 8192
+ptr -2900 -5300
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr -1792 -3900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 60
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view -2304 -8192 8192
+ptr -2304 -8950
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 60
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1536
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 800 -7300
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+ptr 2300 -8600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 40
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+ptr 1536 -8300
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 60
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 1024 768 16384
+ptr 600 1000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 85
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 1500 1000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1024 -1664 8192
+ptr 1024 -1200
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 0 -1792 32768
+ptr 0 -1800
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 84
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr -300 -1600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 89
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 300 -2000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 87
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 300 -3700
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 85
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 2800 -6100
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 83
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 4352 -4864 16384
+ptr 5000 -4400
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 4352 -6400 16384
+ptr 3800 -6600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 88
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 4900 -6600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 86
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 4000 -7000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 85
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view -1792 -4608 8192
+ptr -3000 -3900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 85
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr -600 -5400
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view -2304 -8192 8192
+ptr -1536 -8960
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 90
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr -3000 -8960
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 83
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr -3000 -7400
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 85
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 700 -8900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 82
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 2300 -7000
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 86
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 1100 -5600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 15
+key ENTER
+key DOWN
+text 256
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 2000 -4300
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 15
+key ENTER
+key DOWN
+text 256
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1024 1100 2286
+ptr 1024 1100
+key P
+key P shift
+key DOWN
+key DOWN
+key DOWN
+text 1536
+key ENTER
+key ESC
+key HOME
+wait 60
