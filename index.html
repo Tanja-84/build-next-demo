@@ -22,6 +22,12 @@
     .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
                gap: 12px; padding: 16px; background: rgba(11, 13, 17, .88); text-align: center; }
     .overlay[hidden] { display: none; }
+    #menu { overflow-y: auto; justify-content: safe center; }
+    @media (max-height: 560px) {
+      #menu { gap: 8px; padding: 10px; }
+      #menu .small { display: none; }
+      #menu button { padding: 8px 14px; }
+    }
     button { font: inherit; font-weight: 600; color: var(--fg); background: var(--panel); border: 1px solid var(--border);
              border-radius: 10px; padding: 12px 18px; min-width: 240px; cursor: pointer; }
     button.main { background: var(--accent); color: #111; border-color: var(--accent); }
@@ -30,6 +36,18 @@
     #bar b { color: var(--fg); font-variant-numeric: tabular-nums; }
     #result b { color: var(--ok); }
     .small { font-size: 13px; }
+    #keys { max-width: 760px; color: var(--muted); font-size: 13px; text-align: left; line-height: 1.6;
+            background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; }
+    #keys[hidden] { display: none; }
+    #keys kbd { font: 600 12px/1 ui-monospace, monospace; color: var(--fg); background: #1d2230; border: 1px solid var(--border);
+                border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; }
+    #keys b { color: var(--fg); }
+    #keys .now { color: var(--ok); font-weight: 600; }
+    #fsbtn { min-width: 0; padding: 2px 10px; font-size: 13px; border-radius: 6px; }
+    /* экскурсия на компьютере: картинка, строка состояния и подсказка по клавишам — на одном экране */
+    body.tour #about { display: none; }
+    @media (pointer: fine) { body.tour #stage { width: min(100%, calc((100svh - 275px) * 4 / 3)); } }
+    @media (pointer: coarse) { #keys, #fsbtn { display: none !important; } }
     @media (orientation: landscape) and (max-height: 520px) {
       header, #about { display: none; }
       #stage { width: min(100%, calc((100svh - 40px) * 4 / 3)); }
@@ -41,17 +59,20 @@
     <h1>Build-<span>Next</span> · демо</h1>
   </header>
   <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Управляет бот:
-    он проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и отстреливается от врагов.
-    Можно посмотреть, как этот уровень сам собирается в редакторе карт с пустого листа.
-    Лучше смотреть, повернув телефон горизонтально.</p>
+    водит экскурсию по порталам или проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и
+    отстреливается от врагов. Можно посмотреть, как уровень сам собирается в редакторе карт с пустого
+    листа. На телефоне лучше смотреть горизонтально.</p>
 
   <div id="stage">
     <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
     <div class="overlay" id="menu">
-      <button class="main" type="button" data-mode="slice">▶ Бот проходит уровень</button>
+      <button class="main" type="button" data-mode="portals">▶ Порталы: экскурсия (можно перехватить управление)</button>
+      <button type="button" data-mode="slice">▶ Бот проходит уровень</button>
       <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
-      <p class="small">Мод добавляет нового врага — двуногого робота со своими спрайтами и
+      <p class="small">Порталы: дом в три этажа с атриумом насквозь, будка «больше внутри», коридор, который
+        после трёх поворотов приводит в начало, бассейн. На компьютере нажмите любую игровую клавишу —
+        управление перейдёт к вам. Мод добавляет нового врага — двуногого робота со своими спрайтами и
         поведением на Lua, без пересборки движка. «Собирается сам» — редактор карт: робот рисует
         комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
         проходит собранный уровень. Звук включится после касания экрана.</p>
@@ -69,11 +90,26 @@
     <span>fps <b id="fps">—</b></span>
     <span>3D-кадр <b id="rus">—</b> мс</span>
     <span id="mode"></span>
+    <button type="button" id="fsbtn" hidden>⛶ во весь экран</button>
+  </div>
+
+  <div id="keys" hidden>
+    <div id="keystate">Ведёт <b>бот</b>: будка → зал за ней → петля из трёх поворотов → 3-й этаж → прыжок в атриум →
+      бассейн, и снова по кругу. <b>Нажмите игровую клавишу или кликните по картинке</b> — управление ваше.</div>
+    <div><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ходьба · мышь — обзор (клик по картинке захватывает мышь,
+      <kbd>Esc</kbd> — отпустить) · <kbd>←</kbd> <kbd>→</kbd> поворот · <kbd>Shift</kbd> бег · <kbd>Пробел</kbd> прыжок ·
+      <kbd>C</kbd> присесть (в воде по колено — нырнуть) · <kbd>E</kbd> использовать · <kbd>J</kbd> джетпак ·
+      <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, колесо — оружие · <kbd>N</kbd> свободная камера · <kbd>T</kbd> наклон экрана ·
+      <kbd>F2</kbd> сканлайны</div>
+    <div>Самому: зайдите в будку и обернитесь; пройдите петлю и выйдите в начале; с 3-го этажа посмотрите вниз в
+      атриум и прыгните; в бассейне присядьте — нырнёте.</div>
   </div>
 
   <script>
     'use strict';
     var MODES = {
+      /* M8: бот водит экскурсию по кругу; игровая клавиша, колесо или мышь — управление человеку */
+      portals: { args: ['--testmap', 'portals', '--walkthrough', '--takeover'], title: 'порталы: экскурсия', takeover: true },
       slice:   { args: ['--walkthrough'], title: 'уровень «вертикальный срез»' },
       strider: { args: ['--walkthrough', '--mod', '/mods/strider'], mod: 'strider', title: 'мод «Шагоход»' },
       /* журнал действий редактора (его пишет робот-пользователь при сборке движка); в конце —
@@ -102,6 +138,25 @@
       $('menu').hidden = true;
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
+      if (cfg.takeover) {
+        document.body.classList.add('tour');
+        $('keys').hidden = false;
+        $('fsbtn').hidden = false;
+        /* клик по картинке — фокус и захват мыши (захват — только из жеста пользователя); движение
+           захваченной мыши движок считает перехватом управления */
+        $('canvas').addEventListener('click', function (e) {
+          var c = e.currentTarget;
+          c.focus();
+          if (document.pointerLockElement !== c && c.requestPointerLock) {
+            var p = c.requestPointerLock();
+            if (p && p.catch) p.catch(function () {});
+          }
+        });
+        /* пробел, стрелки, PgUp/PgDn, Home — игре, а не прокрутке страницы */
+        window.addEventListener('keydown', function (e) {
+          if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'].indexOf(e.key) >= 0) e.preventDefault();
+        }, true);
+      }
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
@@ -139,6 +194,14 @@
         print: function (t) {
           console.log(t);
           if (t.indexOf('[bn] walkthrough:') === 0) finish(t);
+          /* «[bn] takeover: key at tick 243 (lap 1 of the bot route)» */
+          if (t.indexOf('[bn] takeover:') === 0) {
+            $('mode').textContent = 'порталы: управление ваше';
+            $('keystate').innerHTML = '<span class="now">Управление ваше.</span> Бот отдал его на том месте, где был. ' +
+              'Начать экскурсию заново — обновить страницу.';
+          }
+          var lap = /tour: lap (\d+) done/.exec(t);
+          if (lap) $('mode').textContent = 'порталы: экскурсия, круг ' + (Number(lap[1]) + 1);
           /* «[bn] editor macro done: 25 sectors, 158 walls, 45 sprites, 0 bad line(s), 0 refusal(s)» */
           var e = /editor macro done: (\d+) sectors, (\d+) walls, (\d+) sprites/.exec(t);
           if (e) $('mode').textContent = 'собрано: комнат ' + e[1] + ', стен ' + e[2] + ', объектов ' + e[3] + ' — играет бот';
@@ -175,6 +238,10 @@
     });
     /* движок после прохода останавливается — заново проще всего перезагрузкой страницы */
     $('again').addEventListener('click', function () { location.reload(); });
+    $('fsbtn').addEventListener('click', function () {
+      var el = $('stage');
+      if (el.requestFullscreen) el.requestFullscreen();
+    });
     $('back').addEventListener('click', function () { location.href = location.pathname; });
     window.addEventListener('error', function (e) { $('loadtext').textContent = 'Ошибка: ' + e.message; $('loading').hidden = false; });
     var q = new URLSearchParams(location.search).get('mode');
