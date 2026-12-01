@@ -15,8 +15,8 @@
     h1 { font-size: 20px; margin: 4px 0 0; letter-spacing: .02em; }
     h1 span { color: var(--accent); }
     p { margin: 0; color: var(--muted); max-width: 640px; text-align: center; }
-    /* 4:3 — как вывод движка; в альбомной ориентации экран занят почти целиком */
-    #stage { width: min(100%, calc((100svh - 70px) * 4 / 3)); aspect-ratio: 4 / 3; background: #000;
+    /* 16:9 — как кадр движка (426×240); редактор — 4:3 (класс classic); в альбомной ориентации экран занят почти целиком */
+    #stage { width: min(100%, calc((100svh - 250px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000;
              border: 1px solid var(--border); border-radius: 6px; position: relative; overflow: hidden; touch-action: none; }
     #canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; outline: none; }
     .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -46,12 +46,18 @@
     #fsbtn { min-width: 0; padding: 2px 10px; font-size: 13px; border-radius: 6px; }
     /* экскурсия на компьютере: картинка, строка состояния и подсказка по клавишам — на одном экране */
     body.tour #about { display: none; }
-    @media (pointer: fine) { body.tour #stage { width: min(100%, calc((100svh - 275px) * 4 / 3)); } }
+    body.classic #stage { width: min(100%, calc((100svh - 250px) * 4 / 3)); aspect-ratio: 4 / 3; }
+    @media (pointer: fine) { body.tour #stage { width: min(100%, calc((100svh - 310px) * 16 / 9)); } }
     @media (pointer: coarse) { #keys, #fsbtn { display: none !important; } }
     @media (orientation: landscape) and (max-height: 520px) {
       header, #about { display: none; }
-      #stage { width: min(100%, calc((100svh - 40px) * 4 / 3)); }
+      #stage { width: min(100%, calc((100svh - 62px) * 16 / 9)); }
+      body.classic #stage { width: min(100%, calc((100svh - 62px) * 4 / 3)); }
     }
+    #gfx { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; color: var(--muted); font-size: 14px; }
+    #gfx label { display: inline-flex; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border);
+                 border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    #gfx input { accent-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -60,8 +66,9 @@
   </header>
   <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Управляет бот:
     водит экскурсию по порталам или проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и
-    отстреливается от врагов. Можно посмотреть, как уровень сам собирается в редакторе карт с пустого
-    листа. На телефоне лучше смотреть горизонтально.</p>
+    отстреливается от врагов. Картинка — классическая, 256 цветов в кадре 426×240, или «Millennium»: тот же
+    мир на видеокарте в true color с цветным светом фонарей и свечением. На телефоне лучше смотреть
+    горизонтально.</p>
 
   <div id="stage">
     <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
@@ -70,12 +77,18 @@
       <button type="button" data-mode="slice">▶ Бот проходит уровень</button>
       <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
+      <div id="gfx">Картинка:
+        <label><input type="radio" name="gfx" value="sw8"> классика, 256 цветов</label>
+        <label><input type="radio" name="gfx" value="tc"> true color: свет, свечение</label>
+      </div>
       <p class="small">Порталы: дом в три этажа с атриумом насквозь, будка «больше внутри», коридор, который
         после трёх поворотов приводит в начало, бассейн. На компьютере нажмите любую игровую клавишу —
         управление перейдёт к вам. Мод добавляет нового врага — двуногого робота со своими спрайтами и
         поведением на Lua, без пересборки движка. «Собирается сам» — редактор карт: робот рисует
         комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
-        проходит собранный уровень. Звук включится после касания экрана.</p>
+        проходит собранный уровень. True color рисует видеокарта (на телефоне может подтормаживать);
+        переключать на ходу — <b>F4</b>: классика → видеокарта в 256 цветах → true color. Звук включится
+        после касания экрана.</p>
     </div>
     <div class="overlay" id="loading" hidden><b id="loadtext">Загрузка…</b></div>
     <div class="overlay" id="end" hidden>
@@ -100,7 +113,7 @@
       <kbd>Esc</kbd> — отпустить) · <kbd>←</kbd> <kbd>→</kbd> поворот · <kbd>Shift</kbd> бег · <kbd>Пробел</kbd> прыжок ·
       <kbd>C</kbd> присесть (в воде по колено — нырнуть) · <kbd>E</kbd> использовать · <kbd>J</kbd> джетпак ·
       <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, колесо — оружие · <kbd>N</kbd> свободная камера · <kbd>T</kbd> наклон экрана ·
-      <kbd>F2</kbd> сканлайны</div>
+      <kbd>F2</kbd> сканлайны · <kbd>F4</kbd> картинка: классика → видеокарта, 256 цветов → true color</div>
     <div>Самому: зайдите в будку и обернитесь; пройдите петлю и выйдите в начале; с 3-го этажа посмотрите вниз в
       атриум и прыгните; в бассейне присядьте — нырнёте.</div>
   </div>
@@ -132,9 +145,34 @@
       $('end').hidden = false;
     }
 
+    /* картинка: классика (SW8, 256 цветов) или true color на видеокарте; по умолчанию — true color
+       на компьютере, классика на телефоне; ?gfx=sw8|tc */
+    function gfx() {
+      var c = document.querySelector('#gfx input:checked');
+      return c ? c.value : 'sw8';
+    }
+    /* WebGL рисует процессор (нет видеокарты: SwiftShader, llvmpipe) — true color будет медленным */
+    function software_gl() {
+      try {
+        var gl = document.createElement('canvas').getContext('webgl2');
+        if (!gl) return true;
+        var ext = gl.getExtension('WEBGL_debug_renderer_info');
+        var r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+        return /swiftshader|llvmpipe|software|basic render/i.test(r);
+      } catch (e) { return true; }
+    }
+    (function () {
+      var g = new URLSearchParams(location.search).get('gfx');
+      if (g !== 'sw8' && g !== 'tc') g = matchMedia('(pointer: fine)').matches && !software_gl() ? 'tc' : 'sw8';
+      document.querySelector('#gfx input[value="' + g + '"]').checked = true;
+    })();
+
     function start(mode) {
       var cfg = MODES[mode] || MODES.slice;
       MODE = MODES[mode] ? mode : 'slice';
+      if (MODE === 'build') document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
+      var args = cfg.args.slice();
+      if (gfx() === 'tc') args.push('--renderer', 'truecolor');
       $('menu').hidden = true;
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
@@ -160,7 +198,7 @@
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
-        arguments: cfg.args.slice(),
+        arguments: args,
         preRun: [function () {
           if (!cfg.macro) return;
           Module.addRunDependency('macro');
@@ -232,7 +270,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#menu button'), function (b) {
       b.addEventListener('click', function () {
         var mode = b.getAttribute('data-mode');
-        history.replaceState(null, '', '?mode=' + mode);
+        history.replaceState(null, '', '?mode=' + mode + '&gfx=' + gfx());
         start(mode);
       });
     });
