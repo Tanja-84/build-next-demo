@@ -78,6 +78,7 @@
       <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
       <button type="button" data-mode="voxels">▶ Воксели: галерея моделей</button>
+      <button type="button" data-mode="net">▶ Сеть: игра на 4 во вкладке (вы и три бота)</button>
       <div id="gfx">Картинка:
         <label><input type="radio" name="gfx" value="sw8"> классика, 426×240 (по умолчанию)</label>
         <label><input type="radio" name="gfx" value="tc"> true color, 1278×720: свет, тени, свечение</label>
@@ -135,7 +136,11 @@
       /* M9.6–M9.7: галерея воксельных моделей; камера поворачивается сама (--orbit), клавиша или мышь —
          свободная камера человеку */
       voxels:  { args: ['--testmap', 'voxels', '--cam', '2048,2350,-7000,1536,-30', '--orbit'], title: 'воксели: галерея моделей',
-                 freecam: true }
+                 freecam: true },
+      /* M10: игра на 4 игроков по сети lockstep — три бота и вы в этой вкладке, между ними имитатор сети
+         (задержка 30–50 мс); ведёт бот маршрута, клавиша — управление вам */
+      net:     { args: ['--net-local', '4', '--net-lat', '30', '--net-jitter', '20', '--walkthrough', '--takeover'],
+                 title: 'сеть: 4 игрока (lockstep)', takeover: true }
     };
     var MODE = null;
     var $ = function (id) { return document.getElementById(id); };

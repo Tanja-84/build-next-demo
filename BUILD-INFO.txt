@@ -1,5 +1,5 @@
 Build-Next web demo
-source: private main repository, branch m9-gpu, commit 5cf72d4 (2026-12-01): M9 complete + FPS counter (F8) + F4 resolution switch,
+source: private main repository, branch m10-net, commit a1660d9 (2026-12-01): M10 network complete (lockstep, UDP, browsers over WebSocket) + M9 GPU, F4 resolution, FPS counter (F8),
         voxels (M9.6, ADR-0014), shadows with an atlas cache, colored fog; frame 426x240 16:9 (ADR-0012)
 engine: build/web-release (Emscripten 7.0.1), unchanged
 slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
