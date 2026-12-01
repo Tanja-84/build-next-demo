@@ -1,5 +1,5 @@
 Build-Next web demo
-source: private main repository, branch m9-gpu, commit a20fba3 (2026-12-01): M9 complete — GPU backend acceptance (M9.7),
+source: private main repository, branch m9-gpu, commit 7746002 (2026-12-01): M9 complete + on-screen FPS counter (F8, fullscreen),
         voxels (M9.6, ADR-0014), shadows with an atlas cache, colored fog; frame 426x240 16:9 (ADR-0012)
 engine: build/web-release (Emscripten 7.0.1), unchanged
 slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
