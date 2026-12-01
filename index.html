@@ -66,9 +66,9 @@
   </header>
   <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Управляет бот:
     водит экскурсию по порталам или проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и
-    отстреливается от врагов. Картинка — классическая, 256 цветов в кадре 426×240, или «Millennium»: тот же
-    мир на видеокарте в true color с цветным светом фонарей и свечением. На телефоне лучше смотреть
-    горизонтально.</p>
+    отстреливается от врагов. Картинка — классика, 256 цветов в кадре 426×240, или «Millennium»: тот же мир
+    на видеокарте в true color со светом, тенями и свечением; модели из вокселей — объёмные. На телефоне
+    лучше смотреть горизонтально.</p>
 
   <div id="stage">
     <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
@@ -77,16 +77,18 @@
       <button type="button" data-mode="slice">▶ Бот проходит уровень</button>
       <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
+      <button type="button" data-mode="voxels">▶ Воксели: галерея моделей</button>
       <div id="gfx">Картинка:
         <label><input type="radio" name="gfx" value="sw8"> классика, 256 цветов</label>
-        <label><input type="radio" name="gfx" value="tc"> true color: свет, свечение</label>
+        <label><input type="radio" name="gfx" value="tc"> true color: свет, тени, свечение</label>
       </div>
       <p class="small">Порталы: дом в три этажа с атриумом насквозь, будка «больше внутри», коридор, который
         после трёх поворотов приводит в начало, бассейн. На компьютере нажмите любую игровую клавишу —
         управление перейдёт к вам. Мод добавляет нового врага — двуногого робота со своими спрайтами и
         поведением на Lua, без пересборки движка. «Собирается сам» — редактор карт: робот рисует
         комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
-        проходит собранный уровень. True color рисует видеокарта (на телефоне может подтормаживать);
+        проходит собранный уровень. Галерея — объёмные модели из вокселей: камера медленно поворачивается
+        сама, клавиша или мышь — управление вам (WASD, мышь). True color рисует видеокарта (на телефоне может подтормаживать);
         переключать на ходу — <b>F4</b>: классика → видеокарта в 256 цветах → true color. Звук включится
         после касания экрана.</p>
     </div>
@@ -109,12 +111,12 @@
   <div id="keys" hidden>
     <div id="keystate">Ведёт <b>бот</b>: будка → зал за ней → петля из трёх поворотов → 3-й этаж → прыжок в атриум →
       бассейн, и снова по кругу. <b>Нажмите игровую клавишу или кликните по картинке</b> — управление ваше.</div>
-    <div><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ходьба · мышь — обзор (клик по картинке захватывает мышь,
+    <div id="keysgame"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ходьба · мышь — обзор (клик по картинке захватывает мышь,
       <kbd>Esc</kbd> — отпустить) · <kbd>←</kbd> <kbd>→</kbd> поворот · <kbd>Shift</kbd> бег · <kbd>Пробел</kbd> прыжок ·
       <kbd>C</kbd> присесть (в воде по колено — нырнуть) · <kbd>E</kbd> использовать · <kbd>J</kbd> джетпак ·
       <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, колесо — оружие · <kbd>N</kbd> свободная камера · <kbd>T</kbd> наклон экрана ·
       <kbd>F2</kbd> сканлайны · <kbd>F4</kbd> картинка: классика → видеокарта, 256 цветов → true color</div>
-    <div>Самому: зайдите в будку и обернитесь; пройдите петлю и выйдите в начале; с 3-го этажа посмотрите вниз в
+    <div id="keystip">Самому: зайдите в будку и обернитесь; пройдите петлю и выйдите в начале; с 3-го этажа посмотрите вниз в
       атриум и прыгните; в бассейне присядьте — нырнёте.</div>
   </div>
 
@@ -128,7 +130,11 @@
       /* журнал действий редактора (его пишет робот-пользователь при сборке движка); в конце —
          F9: игра на собранной карте, а --walkthrough отдаёт её боту */
       build:   { args: ['--edit', '--new-map', '--edit-macro', '/macro.txt', '--macro-speed', '4', '--walkthrough'],
-                 macro: 'slice.journal', title: 'редактор: уровень собирается с пустого листа' }
+                 macro: 'slice.journal', title: 'редактор: уровень собирается с пустого листа' },
+      /* M9.6–M9.7: галерея воксельных моделей; камера поворачивается сама (--orbit), клавиша или мышь —
+         свободная камера человеку */
+      voxels:  { args: ['--testmap', 'voxels', '--cam', '2048,2350,-7000,1536,-30', '--orbit'], title: 'воксели: галерея моделей',
+                 freecam: true }
     };
     var MODE = null;
     var $ = function (id) { return document.getElementById(id); };
@@ -176,7 +182,14 @@
       $('menu').hidden = true;
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
-      if (cfg.takeover) {
+      if (cfg.freecam) {
+        $('keystate').innerHTML = 'Камера поворачивается <b>сама</b>. <b>Нажмите клавишу или кликните по картинке</b> — ' +
+          'свободная камера ваша: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> полёт, мышь — обзор, ' +
+          '<kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, <kbd>F4</kbd> — картинка.';
+        $('keysgame').hidden = true;                 /* клавиши игрока и советы по порталам — не для галереи */
+        $('keystip').hidden = true;
+      }
+      if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
         $('keys').hidden = false;
         $('fsbtn').hidden = false;
@@ -224,7 +237,9 @@
           get('mod.txt').then(function () {
             var text = new TextDecoder().decode(Module.FS.readFile(dir + '/mod.txt'));
             var files = text.split('\n').map(function (l) { return l.replace(/#.*/, '').trim().split(/\s+/); })
-              .filter(function (w) { return w.length === 2 && w[0] !== 'name'; }).map(function (w) { return w[1]; });
+              .map(function (w) {                       /* «ключ файл»; «voxel тайл файл» — модель вокселей */
+                return w.length === 2 && w[0] !== 'name' ? w[1] : (w.length === 3 && w[0] === 'voxel' ? w[2] : null);
+              }).filter(function (f) { return f; });
             return Promise.all(files.map(get));
           }).catch(function (e) { $('loadtext').textContent = 'Мод не загрузился: ' + e.message; })
             .then(function () { Module.removeRunDependency('mod'); });
@@ -237,6 +252,12 @@
             $('mode').textContent = 'порталы: управление ваше';
             $('keystate').innerHTML = '<span class="now">Управление ваше.</span> Бот отдал его на том месте, где был. ' +
               'Начать экскурсию заново — обновить страницу.';
+          }
+          if (t.indexOf('[bn] orbit: stopped') === 0) {
+            $('mode').textContent = 'воксели: камера ваша';
+            $('keystate').innerHTML = '<span class="now">Камера ваша.</span> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> полёт, ' +
+              'мышь — обзор (клик по картинке её захватывает, <kbd>Esc</kbd> — отпустить), <kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, ' +
+              '<kbd>Shift</kbd> — быстрее, <kbd>F4</kbd> — картинка.';
           }
           var lap = /tour: lap (\d+) done/.exec(t);
           if (lap) $('mode').textContent = 'порталы: экскурсия, круг ' + (Number(lap[1]) + 1);

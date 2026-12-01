@@ -1,12 +1,14 @@
 Build-Next web demo
-source: private main repository, branch m9-gpu, commit ab68808 (2026-11-30): M9.5 part 1 (true color, light, bloom),
-        frame 426x240 16:9 (ADR-0012)
+source: private main repository, branch m9-gpu, commit a20fba3 (2026-12-01): M9 complete — GPU backend acceptance (M9.7),
+        voxels (M9.6, ADR-0014), shadows with an atlas cache, colored fog; frame 426x240 16:9 (ADR-0012)
 engine: build/web-release (Emscripten 7.0.1), unchanged
 slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
-      --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; picture: true color adds
-      --renderer truecolor — default on desktop with a hardware WebGL, classic on phones and software WebGL)
+      --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
+      --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor — default on desktop with a
+      hardware WebGL, classic on phones and software WebGL; mod.txt lines "voxel TILE FILE" are fetched too)
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
 checked (2026-12-01, Chromium, SwiftShader): portals tour in true color (desktop 1366x900) — the bot leads, a key press gives
-         control to the user; slice in classic; strider (14 enemies, 2 striders); editor builds the level (640x400, 4:3);
-         no page scroll on desktop and on a phone (Pixel 7 landscape), no errors; with software WebGL the page picks classic
+         control to the user; slice in classic; strider; editor builds the level (640x400, 4:3); voxel gallery in classic and
+         true color — the camera turns by itself, a key press gives the free camera; no page scroll on desktop and on a phone
+         (Pixel 7 landscape), no errors; with software WebGL the page picks classic
