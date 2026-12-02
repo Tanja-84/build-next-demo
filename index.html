@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0d11">
+  <!-- офлайн и «установить как приложение» (движок M11.5): манифест, иконки, offline.js + sw.js -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>Build-Next — демо</title>
   <style>
     :root { --bg: #0b0d11; --fg: #d8dee9; --muted: #8b95a7; --accent: #f59e0b; --panel: #141821; --border: #262c38; --ok: #34d399; }
@@ -34,6 +38,9 @@
     button:active { transform: translateY(1px); }
     #bar { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; color: var(--muted); font-size: 13px; }
     #bar b { color: var(--fg); font-variant-numeric: tabular-nums; }
+    #offline { color: var(--ok); }
+    #offline.update { color: var(--accent); }
+    #legal a { color: var(--muted); }
     #result b { color: var(--ok); }
     .small { font-size: 13px; }
     #keys { max-width: 760px; color: var(--muted); font-size: 13px; text-align: left; line-height: 1.6;
@@ -90,8 +97,10 @@
         комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
         проходит собранный уровень. Галерея — объёмные модели из вокселей: камера медленно поворачивается
         сама, клавиша или мышь — управление вам (WASD, мышь). Начинается всё в меньшем разрешении — классика 426×240; <b>F4</b> на ходу включает большее —
-        true color 1278×720 на видеокарте (на телефоне может подтормаживать), ещё раз F4 — обратно; <b>F8</b> — счётчик кадров на картинке (во весь экран — сам). Звук включится
-        после касания экрана.</p>
+        true color 1278×720 на видеокарте (на телефоне может подтормаживать), ещё раз F4 — обратно; <b>F8</b> — счётчик кадров на картинке (во весь экран — сам). <b>Esc</b> — меню:
+        пауза, сохранить и загрузить, настройки (угол обзора, субтитры звуков, мышь, вспышки и тряска), клавиши;
+        <b>F6</b> / <b>F7</b> — быстро сохранить / загрузить. Сохранения и настройки остаются в браузере. После первого визита демо
+        открывается и без интернета, его можно установить как приложение. Звук включится после касания экрана.</p>
     </div>
     <div class="overlay" id="loading" hidden><b id="loadtext">Загрузка…</b></div>
     <div class="overlay" id="end" hidden>
@@ -106,6 +115,9 @@
     <span>fps <b id="fps">—</b></span>
     <span>3D-кадр <b id="rus">—</b> мс</span>
     <span id="mode"></span>
+    <span id="offline" hidden></span>
+    <span id="legal"><a href="LICENSE.txt" title="движок свободный: используйте, меняйте, распространяйте без условий">0BSD</a> ·
+      <a href="THIRD-PARTY.txt" title="сторонние компоненты и их лицензии">лицензии</a></span>
     <button type="button" id="fsbtn" hidden>⛶ во весь экран</button>
   </div>
 
@@ -113,11 +125,11 @@
     <div id="keystate">Ведёт <b>бот</b>: будка → зал за ней → петля из трёх поворотов → 3-й этаж → прыжок в атриум →
       бассейн, и снова по кругу. <b>Нажмите игровую клавишу или кликните по картинке</b> — управление ваше.</div>
     <div id="keysgame"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ходьба · мышь — обзор (клик по картинке захватывает мышь,
-      <kbd>Esc</kbd> — отпустить) · <kbd>←</kbd> <kbd>→</kbd> поворот · <kbd>Shift</kbd> бег · <kbd>Пробел</kbd> прыжок ·
+      <kbd>Esc</kbd> — меню) · <kbd>←</kbd> <kbd>→</kbd> поворот · <kbd>Shift</kbd> бег · <kbd>Пробел</kbd> прыжок ·
       <kbd>C</kbd> присесть (в воде по колено — нырнуть) · <kbd>E</kbd> использовать · <kbd>J</kbd> джетпак ·
       <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, колесо — оружие · <kbd>N</kbd> свободная камера · <kbd>T</kbd> наклон экрана ·
       <kbd>F2</kbd> сканлайны · <kbd>F4</kbd> разрешение: меньшее 426×240 ↔ большее 1278×720 (true color) ·
-      <kbd>F8</kbd> счётчик кадров (во весь экран — включается сам)</div>
+      <kbd>F8</kbd> счётчик кадров · <kbd>F6</kbd> <kbd>F7</kbd> сохранить, загрузить</div>
     <div id="keystip">Самому: зайдите в будку и обернитесь; пройдите петлю и выйдите в начале; с 3-го этажа посмотрите вниз в
       атриум и прыгните; в бассейне присядьте — нырнёте.</div>
   </div>
@@ -195,6 +207,7 @@
         $('canvas').addEventListener('click', function (e) {
           var c = e.currentTarget;
           c.focus();
+          if (window.Module && Module._bn_web_menu_open && Module._bn_web_menu_open()) return;   /* в меню мышь свободна */
           if (document.pointerLockElement !== c && c.requestPointerLock) {
             var p = c.requestPointerLock();
             if (p && p.catch) p.catch(function () {});
@@ -205,11 +218,27 @@
           if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'].indexOf(e.key) >= 0) e.preventDefault();
         }, true);
       }
+      /* F-клавиши — игре (Esc-меню, F6/F7 сохранения, F4, F8…), а не браузеру; в редакторе — тоже */
+      window.addEventListener('keydown', function (e) {
+        if (/^F([2-8]|10|12)$/.test(e.key)) e.preventDefault();
+      }, true);
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
         arguments: args,
         preRun: [function () {
+          /* сохранения (F6/F7, ячейки меню) и settings.cfg — в IndexedDB, переживают перезагрузку; редактору не нужны */
+          if (MODE === 'build') return;
+          var FS = Module.FS;
+          args.push('--save-dir', '/save', '--config', '/save/settings.cfg');
+          Module.addRunDependency('save');
+          FS.mkdir('/save');
+          FS.mount(IDBFS, {}, '/save');
+          FS.syncfs(true, function (err) {
+            if (err) console.error('[demo] IndexedDB: ' + err);
+            Module.removeRunDependency('save');
+          });
+        }, function () {
           if (!cfg.macro) return;
           Module.addRunDependency('macro');
           fetch(cfg.macro).then(function (r) {
@@ -253,7 +282,7 @@
           if (t.indexOf('[bn] orbit: stopped') === 0) {
             $('mode').textContent = 'воксели: камера ваша';
             $('keystate').innerHTML = '<span class="now">Камера ваша.</span> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> полёт, ' +
-              'мышь — обзор (клик по картинке её захватывает, <kbd>Esc</kbd> — отпустить), <kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, ' +
+              'мышь — обзор (клик по картинке её захватывает, <kbd>Esc</kbd> — меню), <kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, ' +
               '<kbd>Shift</kbd> — быстрее, <kbd>F4</kbd> — разрешение больше / меньше, <kbd>F8</kbd> — счётчик кадров.';
           }
           var lap = /tour: lap (\d+) done/.exec(t);
@@ -313,5 +342,6 @@
     var q = new URLSearchParams(location.search).get('mode');
     if (q && MODES[q]) start(q);
   </script>
+  <script src="offline.js"></script>
 </body>
 </html>

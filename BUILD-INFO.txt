@@ -1,14 +1,23 @@
 Build-Next web demo
-source: private main repository, branch m10-net, commit a1660d9 (2026-12-01): M10 network complete (lockstep, UDP, browsers over WebSocket) + M9 GPU, F4 resolution, FPS counter (F8),
-        voxels (M9.6, ADR-0014), shadows with an atlas cache, colored fog; frame 426x240 16:9 (ADR-0012)
-engine: build/web-release (Emscripten 7.0.1), unchanged
+source: private main repository, branch main, merge 535367f (2026-12-02) of m11-release 0877333: M11 release engineering —
+        saves (F6/F7, Esc menu slots, IndexedDB), settings.cfg and key rebinding, Esc menu with pause, accessibility (subtitles,
+        field of view, mouse, flashes, shake), offline (service worker, PWA), license 0BSD; SW8 wall-portal hole fix;
+        + M10 network, M9 GPU and voxels, frame 426x240 16:9 (ADR-0012)
+engine: build/web-release (Emscripten 7.0.1), unchanged: build_next.js, build_next.wasm, offline.js, icon.svg, icon-192.png,
+        icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
+sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
+       run it again after any change here, or browsers keep the old copy)
+LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
 slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
-      --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor — default on desktop with a
-      hardware WebGL, classic on phones and software WebGL; mod.txt lines "voxel TILE FILE" are fetched too)
+      --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
+      are fetched too); M11: --save-dir /save --config /save/settings.cfg on IndexedDB (not in the editor mode), F2-F8, F10,
+      F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-checked (2026-12-01, Chromium, SwiftShader): portals tour in true color (desktop 1366x900) — the bot leads, a key press gives
-         control to the user; slice in classic; strider; editor builds the level (640x400, 4:3); voxel gallery in classic and
-         true color — the camera turns by itself, a key press gives the free camera; no page scroll on desktop and on a phone
-         (Pixel 7 landscape), no errors; with software WebGL the page picks classic
+         (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
+checked (2026-12-02, Chromium, SwiftShader): all six modes start; Esc opens the menu and pauses the game; F6 saves to
+         IndexedDB, F7 after a reload loads the same tick and sim hash; settings.cfg is written to IndexedDB; offline: after
+         the first visit the server is stopped — the folder address opens index.html from the service worker cache and the
+         strider mode runs (mod files from the cache); no page scroll on desktop 1366x900 and on a phone (Pixel 7
+         landscape), no errors; bot walkthrough of the strider map with the M11 engine: LEVEL DONE at tick 5024 (1:24), kills 14/14, health 40 (native, --headless)
