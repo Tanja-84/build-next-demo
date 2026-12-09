@@ -249,6 +249,36 @@
           }).catch(function (e) { $('loadtext').textContent = 'Журнал не загрузился: ' + e.message; })
             .then(function () { Module.removeRunDependency('macro'); });
         }, function () {
+          /* базовый контент (ADR-0018/0019): тайлы и звуки из свободных ассетов — до main(), музыка (меню, карты) — после,
+             по одной дорожке (игра подхватит её, когда файл придёт); состав — content/content.txt; ?content=0 — без него
+             (процедурные тайлы и синтезированный звук) */
+          if (new URLSearchParams(location.search).get('content') === '0') { args.push('--content', 'none'); return; }
+          Module.addRunDependency('content');
+          Module.FS.mkdirTree('/content');
+          function getContent(f) {
+            return fetch('content/' + f).then(function (r) {
+              if (!r.ok) throw new Error('content/' + f + ': HTTP ' + r.status);
+              return r.arrayBuffer();
+            }).then(function (b) { Module.FS.writeFile('/content/' + f, new Uint8Array(b)); return b.byteLength; });
+          }
+          var music = [];
+          getContent('content.txt').then(function () {
+            var text = new TextDecoder().decode(Module.FS.readFile('/content/content.txt'));
+            var list = text.split('\n').map(function (l) { return l.replace(/#.*/, '').trim().split(/\s+/); })
+              .filter(function (w) { return w.length === 2 && /^[\w.-]+$/.test(w[1]); });
+            music = list.filter(function (w) { return w[0] === 'music'; }).map(function (w) { return w[1]; });
+            return Promise.all(list.filter(function (w) { return w[0] !== 'music'; }).map(function (w) { return getContent(w[1]); }));
+          }).then(function () { args.push('--content', '/content'); }, function (e) {
+            args.push('--content', 'none');
+            music = [];
+            console.error('[demo] content: ' + e.message + ' (procedural tiles and synthesized sound)');
+          }).then(function () {
+            Module.removeRunDependency('content');
+            music.reduce(function (p, f) {
+              return p.then(function () { return getContent(f); }).then(null, function (e) { console.error('[demo] music: ' + e.message); });
+            }, Promise.resolve());
+          });
+        }, function () {
           if (!cfg.mod) return;
           /* файлы мода — по списку mods/NAME/mod.txt — в виртуальную ФС до main() */
           Module.addRunDependency('mod');

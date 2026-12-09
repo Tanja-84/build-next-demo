@@ -1,10 +1,13 @@
 Build-Next web demo
-source: private main repository, branch main, merge 535367f (2026-12-02) of m11-release 0877333: M11 release engineering —
-        saves (F6/F7, Esc menu slots, IndexedDB), settings.cfg and key rebinding, Esc menu with pause, accessibility (subtitles,
-        field of view, mouse, flashes, shake), offline (service worker, PWA), license 0BSD; SW8 wall-portal hole fix;
-        + M10 network, M9 GPU and voxels, frame 426x240 16:9 (ADR-0012)
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z, commit b08322d (2026-12-09): base game content
+        from free CC0 assets (ADR-0018) — tiles, sounds, footsteps, music for the menu and each map (ADR-0019: BNSOUNDS
+        v2, one pack per track); engine otherwise as main 535367f (2026-12-02): M11 release engineering — saves, settings,
+        Esc menu, accessibility, offline, license 0BSD; + M10 network, M9 GPU and voxels, frame 426x240 16:9 (ADR-0012)
 engine: build/web-release (Emscripten 7.0.1), unchanged: build_next.js, build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
+content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds, music0..5.bnsounds,
+         content.txt; the page fetches tiles and sounds before main(), music after the start (content.txt order);
+         ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
@@ -16,7 +19,13 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
-checked (2026-12-02, Chromium, SwiftShader): all six modes start; Esc opens the menu and pauses the game; F6 saves to
+checked (2026-12-09, Chromium, SwiftShader): all six modes start with the content (the editor robot builds 25 sectors,
+         the network game starts for 4); the log shows music track 0 (slice, strider, network) / 2 (portals) / 5 (voxels,
+         editor) and all six music packs loaded after the start; offline after the first visit
+         (25 cached files) the portals mode runs with content and music; no page errors; bot walkthrough of the slice
+         with the engine of b08322d: LEVEL DONE at tick 4772, sim hash 0x81c8ee6b1390b456 — the same with and without
+         content (native, --headless)
+earlier checked (2026-12-02, Chromium, SwiftShader): all six modes start; Esc opens the menu and pauses the game; F6 saves to
          IndexedDB, F7 after a reload loads the same tick and sim hash; settings.cfg is written to IndexedDB; offline: after
          the first visit the server is stopped — the folder address opens index.html from the service worker cache and the
          strider mode runs (mod files from the cache); no page scroll on desktop 1366x900 and on a phone (Pixel 7
