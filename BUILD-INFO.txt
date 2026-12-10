@@ -1,13 +1,14 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #049): M14 "Workshop"
-        (ADR-0022, accepted): editor lessons on top of the editor (--tutorial; 9 lessons from the first room to floors
-        and portals, the exam is your own level checked by a list; F3 shows a step and undoes it, F2 does the step for
-        you), 5x7 font with Cyrillic; on top of DEVLOG #048 (own body in mirrors, M13 slopes and stairs, main menu of
-        the page from the game), M12 "Editor 2.0", base game content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #050): water — stepping
+        off a steep bank drops you in over your head, shallow water is knee-deep, after surfacing the head stays above
+        the water; gunshots — the project author's own weapon sounds, layered as in his Saltline (shot variant, room or
+        outdoor echo, delayed shell, bullet impact by material, ricochet, bullet whiz); on top of DEVLOG #049 (M14
+        "Workshop"), #048 (own body in mirrors, M13 slopes and stairs, main menu of the page from the game), M12
+        "Editor 2.0", base game content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext), unchanged: build_next.js,
         build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds, music0..5.bnsounds,
+content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds (DEVLOG #050: 84 sounds, 1.2 MB), music0..5.bnsounds,
          content.txt; the page fetches tiles and sounds before main(), music after the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
@@ -25,6 +26,6 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       (--save /save/tutorial.bnmap), F1 and F9 also go to the editor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
-checked (2026-12-10, Chromium, SwiftShader): the new "Workshop" mode (?mode=tutor, --tutorial): the lesson list, Enter —
-         lesson 1, F3 — the show plays and the map comes back, the mode line names the lesson, "☰ Меню" returns to the
-         mode list; no page errors. Engine checks: build_all — core 35/35, native 47/47, web 36/36, smoke and net_ws PASS
+checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 47/47, web 36/36, smoke PASS
+         (slice 4622 ticks and portals tour 5258 ticks, hashes = native), net_ws PASS; this page (?mode=slice): base.bnsounds
+         84 sounds and 6 music tracks load, no page errors
