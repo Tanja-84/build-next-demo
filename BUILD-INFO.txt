@@ -1,9 +1,9 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #048): own body in mirrors
-        (SW8 and GPU; the voxel gallery's free camera gets an avatar at the camera), M13 (ADR-0021, accepted): slopes,
-        ramps, stairs and stairs between floors in the editor (H, Home/End, T, Shift+T, U), main menu of the page from the
-        game (Esc -> Main menu, "☰ Меню"): the engine stops and a new instance starts in the same tab; on top of M12
-        "Editor 2.0", base game content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #049): M14 "Workshop"
+        (ADR-0022, accepted): editor lessons on top of the editor (--tutorial; 9 lessons from the first room to floors
+        and portals, the exam is your own level checked by a list; F3 shows a step and undoes it, F2 does the step for
+        you), 5x7 font with Cyrillic; on top of DEVLOG #048 (own body in mirrors, M13 slopes and stairs, main menu of
+        the page from the game), M12 "Editor 2.0", base game content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext), unchanged: build_next.js,
         build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
@@ -21,21 +21,10 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js; DEVLOG #048: every mode gets
       --host-menu, build_next.js is loaded once and createBuildNext(Module) makes an engine per start; Module.onMainMenu
       shows the mode list again ("☰ Меню" calls Module._bn_web_main_menu()); downloaded files are kept in page memory;
-      IndexedDB through Module.IDBFS
+      IndexedDB through Module.IDBFS; DEVLOG #049: mode "tutor" (?mode=tutor): --tutorial, the exam map in IndexedDB
+      (--save /save/tutorial.bnmap), F1 and F9 also go to the editor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
-checked (2026-12-10, Chromium, SwiftShader): the new editor mode (?mode=editor, --edit --testmap portals) starts with the
-         content; 2D: PgUp shows one floor, portal walls pink, WATER/UP labels; Enter, V — the tile browser for the wall
-         under the crosshair (98 tiles); no page errors. Engine checks: build_all — core 34/34, native 45/45, web 35/35,
-         smoke and net_ws PASS
-checked (2026-12-09, Chromium, SwiftShader): all six modes start with the content (the editor robot builds 25 sectors,
-         the network game starts for 4); the log shows music track 0 (slice, strider, network) / 2 (portals) / 5 (voxels,
-         editor) and all six music packs loaded after the start; offline after the first visit
-         (25 cached files) the portals mode runs with content and music; no page errors; bot walkthrough of the slice
-         with the engine of b08322d: LEVEL DONE at tick 4772, sim hash 0x81c8ee6b1390b456 — the same with and without
-         content (native, --headless)
-earlier checked (2026-12-02, Chromium, SwiftShader): all six modes start; Esc opens the menu and pauses the game; F6 saves to
-         IndexedDB, F7 after a reload loads the same tick and sim hash; settings.cfg is written to IndexedDB; offline: after
-         the first visit the server is stopped — the folder address opens index.html from the service worker cache and the
-         strider mode runs (mod files from the cache); no page scroll on desktop 1366x900 and on a phone (Pixel 7
-         landscape), no errors; bot walkthrough of the strider map with the M11 engine: LEVEL DONE at tick 5024 (1:24), kills 14/14, health 40 (native, --headless)
+checked (2026-12-10, Chromium, SwiftShader): the new "Workshop" mode (?mode=tutor, --tutorial): the lesson list, Enter —
+         lesson 1, F3 — the show plays and the map comes back, the mode line names the lesson, "☰ Меню" returns to the
+         mode list; no page errors. Engine checks: build_all — core 35/35, native 47/47, web 36/36, smoke and net_ws PASS

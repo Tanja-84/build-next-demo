@@ -86,6 +86,7 @@
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
       <button type="button" data-mode="voxels">▶ Воксели: галерея моделей</button>
       <button type="button" data-mode="net">▶ Сеть: игра на 4 во вкладке (вы и три бота)</button>
+      <button type="button" data-mode="tutor">🎓 Мастерская: учимся строить уровни (компьютер)</button>
       <button type="button" data-mode="editor">✎ Редактор: порталы, этажи, текстуры (компьютер)</button>
       <div id="gfx">Картинка:
         <label><input type="radio" name="gfx" value="sw8"> классика, 426×240 (по умолчанию)</label>
@@ -157,7 +158,9 @@
       net:     { args: ['--net-local', '4', '--net-lat', '30', '--net-jitter', '20', '--walkthrough', '--takeover'],
                  title: 'сеть: 4 игрока (lockstep)', takeover: true },
       /* M12 «Редактор 2.0»: карта порталов в редакторе — браузер тайлов через прицел, порталы, этажи, перенос */
-      editor:  { args: ['--edit', '--testmap', 'portals'], title: 'редактор: карта порталов', editor: true }
+      editor:  { args: ['--edit', '--testmap', 'portals'], title: 'редактор: карта порталов', editor: true },
+      /* M14 «Мастерская» (ADR-0022): уроки редактора от первой комнаты до этажей и порталов, экзамен — свой уровень */
+      tutor:   { args: ['--tutorial'], title: 'Мастерская: учимся строить уровни', editor: true, tutor: true }
     };
     var MODE = null, CUR = null;          /* режим, который играет сейчас (null — главное меню страницы) */
     var $ = function (id) { return document.getElementById(id); };
@@ -214,7 +217,7 @@
     /* клавиши и мышь — один раз на страницу, по режиму, который играет сейчас */
     window.addEventListener('keydown', function (e) {
       if (!CUR) return;
-      if (/^F([2-8]|10|12)$/.test(e.key)) e.preventDefault();      /* F-клавиши — игре (меню, F6/F7, F4, F8…) */
+      if (/^F([2-8]|10|12)$/.test(e.key) || (CUR.editor && /^F[19]$/.test(e.key))) e.preventDefault();   /* F-клавиши — игре и редактору */
       var keys = CUR.editor ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace']
                : (CUR.takeover || CUR.freecam) ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'] : [];
       if (keys.indexOf(e.key) >= 0 || (CUR.editor && e.ctrlKey && /^[seqy]$/i.test(e.key))) e.preventDefault();
@@ -298,6 +301,12 @@
         $('keys').hidden = false;
         $('canvas').setAttribute('tabindex', '0');
       }
+      if (cfg.tutor) {                               /* M14: уроки — справа на картинке; клавиши обучения */
+        $('keystate').innerHTML = '<b>Мастерская.</b> Справа на картинке — урок: что сделать; мигающие метки на карте — куда. ' +
+          '<kbd>F3</kbd> — показать, как это делается (потом всё вернётся — повторите сами), <kbd>F2</kbd> — дальше (не получается — сделаю за вас), ' +
+          '<kbd>Shift</kbd>+<kbd>F2</kbd> — назад, <kbd>F6</kbd> — список уроков, <kbd>F4</kbd> — свернуть панель. ' +
+          'Шаг засчитывается сам. В конце — экзамен: свой уровень с нуля (<kbd>Ctrl</kbd>+<kbd>S</kbd> — сохранить в браузере, <kbd>Ctrl</kbd>+<kbd>E</kbd> — скачать).';
+      }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
         $('keys').hidden = false;
@@ -313,6 +322,7 @@
           if (MODE === 'build' || MODE === 'editor') return;
           var FS = Module.FS;
           args.push('--save-dir', '/save', '--config', '/save/settings.cfg');
+          if (MODE === 'tutor') args.push('--save', '/save/tutorial.bnmap', '--export', 'tutorial.bnmap');   /* экзамен — в IndexedDB */
           Module.addRunDependency('save');
           FS.mkdir('/save');
           FS.mount(Module.IDBFS, {}, '/save');
@@ -397,7 +407,9 @@
           if (lap) $('mode').textContent = 'порталы: экскурсия, круг ' + (Number(lap[1]) + 1);
           /* «[bn] editor macro done: 25 sectors, 158 walls, 45 sprites, 0 bad line(s), 0 refusal(s)» */
           var e = /editor macro done: (\d+) sectors, (\d+) walls, (\d+) sprites/.exec(t);
-          if (e) $('mode').textContent = 'собрано: комнат ' + e[1] + ', стен ' + e[2] + ', объектов ' + e[3] + ' — играет бот';
+          if (e && MODE === 'build') $('mode').textContent = 'собрано: комнат ' + e[1] + ', стен ' + e[2] + ', объектов ' + e[3] + ' — играет бот';
+          var tl = /^\[bn\] tutorial: lesson (\d+) "([^"]+)"/.exec(t);   /* «Мастерская»: урок в строке режима */
+          if (tl) $('mode').textContent = 'Мастерская: урок ' + tl[1] + ' — ' + tl[2];
         },
         printErr: function (t) {
           console.error(t);
