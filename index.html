@@ -26,12 +26,6 @@
     .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
                gap: 12px; padding: 16px; background: rgba(11, 13, 17, .88); text-align: center; }
     .overlay[hidden] { display: none; }
-    #menu { overflow-y: auto; justify-content: safe center; }
-    @media (max-height: 560px) {
-      #menu { gap: 8px; padding: 10px; }
-      #menu .small { display: none; }
-      #menu button { padding: 8px 14px; }
-    }
     button { font: inherit; font-weight: 600; color: var(--fg); background: var(--panel); border: 1px solid var(--border);
              border-radius: 10px; padding: 12px 18px; min-width: 240px; cursor: pointer; }
     button.main { background: var(--accent); color: #111; border-color: var(--accent); }
@@ -61,55 +55,25 @@
       #stage { width: min(100%, calc((100svh - 62px) * 16 / 9)); }
       body.classic #stage { width: min(100%, calc((100svh - 62px) * 4 / 3)); }
     }
-    #gfx { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; color: var(--muted); font-size: 14px; }
-    #gfx label { display: inline-flex; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--border);
-                 border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-    #gfx input { accent-color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
     <h1>Build-<span>Next</span> · демо</h1>
   </header>
-  <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Управляет бот:
-    водит экскурсию по порталам или проходит уровень — двери, лифт, рычаг, нырок, ключ, телепорт — и
-    отстреливается от врагов. Картинка — классика, 256 цветов в кадре 426×240, или «Millennium»: тот же мир
-    на видеокарте в true color со светом, тенями и свечением; модели из вокселей — объёмные. На телефоне
-    лучше смотреть горизонтально.</p>
+  <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Меню — на самой картинке, как
+    в игре: <b>Games</b> — все режимы (играть, бот проходит уровень, порталы, мод, воксели, уровень собирается сам,
+    сеть, «Мастерская», редактор), <b>Settings</b> — разрешение, ограничение 60 кадров, обзор, мышь, субтитры,
+    <b>Controls</b> — клавиши. Стрелки и <kbd>Enter</kbd> или мышь; на телефоне — касание. На телефоне лучше
+    смотреть горизонтально.</p>
 
   <div id="stage">
     <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
-    <div class="overlay" id="menu">
-      <button class="main" type="button" data-mode="portals">▶ Порталы: экскурсия (можно перехватить управление)</button>
-      <button type="button" data-mode="slice">▶ Бот проходит уровень</button>
-      <button type="button" data-mode="strider">▶ То же с модом «Шагоход»</button>
-      <button type="button" data-mode="build">▶ Уровень собирается сам</button>
-      <button type="button" data-mode="voxels">▶ Воксели: галерея моделей</button>
-      <button type="button" data-mode="net">▶ Сеть: игра на 4 во вкладке (вы и три бота)</button>
-      <button type="button" data-mode="tutor">🎓 Мастерская: учимся строить уровни (компьютер)</button>
-      <button type="button" data-mode="editor">✎ Редактор: порталы, этажи, текстуры (компьютер)</button>
-      <div id="gfx">Картинка:
-        <label><input type="radio" name="gfx" value="sw8"> классика, 426×240 (по умолчанию)</label>
-        <label><input type="radio" name="gfx" value="tc"> true color, 1278×720: свет, тени, свечение</label>
-      </div>
-      <p class="small">Порталы: дом в три этажа с атриумом насквозь, будка «больше внутри», коридор, который
-        после трёх поворотов приводит в начало, бассейн. На компьютере нажмите любую игровую клавишу —
-        управление перейдёт к вам. Мод добавляет нового врага — двуногого робота со своими спрайтами и
-        поведением на Lua, без пересборки движка. «Собирается сам» — редактор карт: робот рисует
-        комнаты, ставит колонны, текстуры и врагов, как человек мышью и клавиатурой, а потом бот
-        проходит собранный уровень. Галерея — объёмные модели из вокселей: камера медленно поворачивается
-        сама, клавиша или мышь — управление вам (WASD, мышь). Начинается всё в меньшем разрешении — классика 426×240; <b>F4</b> на ходу включает большее —
-        true color 1278×720 на видеокарте (на телефоне может подтормаживать), ещё раз F4 — обратно; <b>F8</b> — счётчик кадров на картинке (во весь экран — сам). <b>Esc</b> — меню:
-        пауза, сохранить и загрузить, настройки (угол обзора, субтитры звуков, мышь, вспышки и тряска), клавиши, <b>Main menu</b> —
-        назад сюда, к выбору режима (и кнопка «☰ Меню» под картинкой), без перезагрузки страницы;
-        <b>F6</b> / <b>F7</b> — быстро сохранить / загрузить. Сохранения и настройки остаются в браузере. После первого визита демо
-        открывается и без интернета, его можно установить как приложение. Звук включится после касания экрана.</p>
-    </div>
     <div class="overlay" id="loading" hidden><b id="loadtext">Загрузка…</b></div>
     <div class="overlay" id="end" hidden>
       <div id="result"></div>
       <button class="main" type="button" id="again">↻ Смотреть ещё раз</button>
-      <button type="button" id="back">К выбору</button>
+      <button type="button" id="back">В главное меню</button>
     </div>
   </div>
 
@@ -121,9 +85,21 @@
     <span id="offline" hidden></span>
     <span id="legal"><a href="LICENSE.txt" title="движок свободный: используйте, меняйте, распространяйте без условий">0BSD</a> ·
       <a href="THIRD-PARTY.txt" title="сторонние компоненты и их лицензии">лицензии</a></span>
-    <button type="button" id="menubtn" hidden title="к выбору режима (в игре — Esc → Main menu)">☰ Меню</button>
+    <button type="button" id="menubtn" hidden title="в главное меню (в игре — Esc → Main menu, в редакторе — F10)">☰ Главное меню</button>
     <button type="button" id="fsbtn" hidden>⛶ во весь экран</button>
   </div>
+
+  <p class="small" id="modesinfo">Порталы: дом в три этажа с атриумом насквозь, будка «больше внутри», коридор, который
+    после трёх поворотов приводит в начало, бассейн; нажмите любую игровую клавишу — управление перейдёт к вам. Мод
+    добавляет нового врага — двуногого робота со своими спрайтами и поведением на Lua, без пересборки движка.
+    «Уровень собирается сам» — редактор карт: робот рисует комнаты, ставит колонны, текстуры и врагов, как человек
+    мышью и клавиатурой, а потом бот проходит собранный уровень. Галерея — объёмные модели из вокселей: камера
+    поворачивается сама, клавиша или мышь — управление вам. <b>F4</b> на ходу — большее разрешение (true color
+    1278×720 на видеокарте, ещё раз — обратно), <b>F8</b> — счётчик кадров. <b>Esc</b> в игре — меню: первым пунктом
+    <b>Main menu</b> — назад в главное меню, потом пауза, сохранения, настройки, клавиши; в редакторе и «Мастерской»
+    меню — <b>F10</b>. <b>F6</b> / <b>F7</b> — быстро сохранить / загрузить. Сохранения и настройки остаются в
+    браузере. После первого визита демо открывается и без интернета, его можно установить как приложение. Звук
+    включится после касания экрана.</p>
 
   <div id="keys" hidden>
     <div id="keystate">Ведёт <b>бот</b>: будка → зал за ней → петля из трёх поворотов → 3-й этаж → прыжок в атриум →
@@ -140,11 +116,17 @@
 
   <script>
     'use strict';
+    /* DEVLOG #052: страница открывает главное меню самого движка (Games — режимы ниже, Settings, Controls); выбор в
+       нём — Module.onStartMode(id): новый экземпляр движка с аргументами и файлами режима (мод, журнал, IndexedDB) */
     var MODES = {
+      title:   { args: ['--title', '--testmap', 'voxels', '--cam', '2048,2350,-7000,1536,-30', '--orbit'], title: 'главное меню', menu: true },
+      play:    { args: ['--testmap', 'slice'], title: 'играть: уровень «вертикальный срез»', takeover: true,
+                 state: 'Играете <b>вы</b>. Клик по картинке захватывает мышь, <kbd>Esc</kbd> — меню (первый пункт — Main menu).' },
       /* M8: бот водит экскурсию по кругу; игровая клавиша, колесо или мышь — управление человеку */
       portals: { args: ['--testmap', 'portals', '--walkthrough', '--takeover'], title: 'порталы: экскурсия', takeover: true },
       slice:   { args: ['--walkthrough'], title: 'уровень «вертикальный срез»' },
-      strider: { args: ['--walkthrough', '--mod', '/mods/strider'], mod: 'strider', title: 'мод «Шагоход»' },
+      strider: { args: ['--walkthrough', '--takeover', '--mod', '/mods/strider'], mod: 'strider', title: 'мод «Шагоход»', takeover: true,
+                 state: 'Ведёт <b>бот</b>, впереди — шагоходы. <b>Нажмите игровую клавишу или кликните по картинке</b> — управление ваше.' },
       /* журнал действий редактора (его пишет робот-пользователь при сборке движка); в конце —
          F9: игра на собранной карте, а --walkthrough отдаёт её боту */
       build:   { args: ['--edit', '--new-map', '--edit-macro', '/macro.txt', '--macro-speed', '4', '--walkthrough'],
@@ -156,7 +138,8 @@
       /* M10: игра на 4 игроков по сети lockstep — три бота и вы в этой вкладке, между ними имитатор сети
          (задержка 30–50 мс); ведёт бот маршрута, клавиша — управление вам */
       net:     { args: ['--net-local', '4', '--net-lat', '30', '--net-jitter', '20', '--walkthrough', '--takeover'],
-                 title: 'сеть: 4 игрока (lockstep)', takeover: true },
+                 title: 'сеть: 4 игрока (lockstep)', takeover: true,
+                 state: 'Вы и три бота по сети lockstep. Ведёт <b>бот</b>; <b>нажмите игровую клавишу или кликните по картинке</b> — управление ваше.' },
       /* M12 «Редактор 2.0»: карта порталов в редакторе — браузер тайлов через прицел, порталы, этажи, перенос */
       editor:  { args: ['--edit', '--testmap', 'portals'], title: 'редактор: карта порталов', editor: true },
       /* M14 «Мастерская» (ADR-0022): уроки редактора от первой комнаты до этажей и порталов, экзамен — свой уровень */
@@ -192,24 +175,28 @@
       return engineScript;
     }
 
-    /* Главное меню страницы (DEVLOG #048): из игры — Esc → Main menu или кнопка «☰ Меню». Движок останавливается,
-       освобождает видеокарту, звук и клавиатуру и зовёт Module.onMainMenu; следующий режим — новый экземпляр
-       движка в этой же вкладке, без перезагрузки страницы. */
-    function showMenu() {
+    /* Смена режима (DEVLOG #048, #052): движок останавливается, освобождает видеокарту, звук и клавиатуру и зовёт
+       Module.onStartMode(id) — выбор в его меню (Games, Main menu) или «☰ Главное меню»; следующий режим — новый
+       экземпляр движка в этой же вкладке, без перезагрузки страницы. */
+    function reset() {
       CUR = null;
       MODE = null;
       clearInterval(statTimer);
       if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
       document.body.classList.remove('classic', 'tour');
       ['keys', 'loading', 'end', 'menubtn', 'fsbtn'].forEach(function (id) { $(id).hidden = true; });
-      $('menu').hidden = false;
       $('mode').textContent = '';
       $('time').textContent = $('fps').textContent = $('rus').textContent = '—';
       $('canvas').setAttribute('tabindex', '-1');
-      history.replaceState(null, '', '?gfx=' + gfx());
+    }
+    function go(mode) {
+      if (!MODES[mode]) { console.error('[demo] no mode ' + mode + ' in a browser'); mode = 'title'; }
+      var q = [mode === 'title' ? '' : 'mode=' + mode, GFX === 'tc' ? 'gfx=tc' : ''].filter(Boolean).join('&');
+      history.replaceState(null, '', q ? '?' + q : location.pathname);
+      start(mode);
     }
     function leave(then) {
-      if (!window.Module || !Module._bn_web_main_menu) { showMenu(); if (then) then(); return; }
+      if (!window.Module || !Module._bn_web_main_menu) { if (then) then(); else go('title'); return; }
       if (!then && CUR && CUR.editor && !confirm('Выйти из редактора? Правки карты пропадут.')) return;
       afterLeave = then || null;
       Module._bn_web_main_menu();
@@ -218,7 +205,9 @@
     window.addEventListener('keydown', function (e) {
       if (!CUR) return;
       if (/^F([2-8]|10|12)$/.test(e.key) || (CUR.editor && /^F[19]$/.test(e.key))) e.preventDefault();   /* F-клавиши — игре и редактору */
-      var keys = CUR.editor ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace']
+      var inMenu = CUR.menu || (window.Module && Module._bn_web_menu_open && Module._bn_web_menu_open());   /* меню движка */
+      var keys = inMenu ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Enter', 'Backspace']
+               : CUR.editor ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace']
                : (CUR.takeover || CUR.freecam) ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'] : [];
       if (keys.indexOf(e.key) >= 0 || (CUR.editor && e.ctrlKey && /^[seqy]$/i.test(e.key))) e.preventDefault();
     }, true);
@@ -227,9 +216,10 @@
     /* клик по картинке — фокус и захват мыши (захват — только из жеста пользователя); движение
        захваченной мыши движок считает перехватом управления */
     $('canvas').addEventListener('click', function (e) {
-      if (!CUR || !(CUR.takeover || CUR.freecam)) return;
+      if (!CUR) return;
       var c = e.currentTarget;
-      c.focus();
+      if (c.getAttribute('tabindex') === '0') c.focus();
+      if (!(CUR.takeover || CUR.freecam)) return;
       if (window.Module && Module._bn_web_menu_open && Module._bn_web_menu_open()) return;   /* в меню мышь свободна */
       if (document.pointerLockElement !== c && c.requestPointerLock) {
         var p = c.requestPointerLock();
@@ -249,33 +239,25 @@
       $('end').hidden = false;
     }
 
-    /* картинка: классика (SW8, 256 цветов, 426×240) или true color на видеокарте (1278×720); по
-       умолчанию — классика, меньшее разрешение (F4 — большее); ?gfx=sw8|tc */
-    function gfx() {
-      var c = document.querySelector('#gfx input:checked');
-      return c ? c.value : 'sw8';
-    }
-    (function () {
-      var g = new URLSearchParams(location.search).get('gfx');
-      if (g !== 'sw8' && g !== 'tc') g = 'sw8';
-      document.querySelector('#gfx input[value="' + g + '"]').checked = true;
-    })();
+    /* картинка: по умолчанию — из настроек (Settings → Resolution, F4 запоминается); ?gfx=tc — сразу true color на
+       видеокарте (1278×720) */
+    var GFX = new URLSearchParams(location.search).get('gfx') === 'tc' ? 'tc' : 'sw8';
 
     function start(mode) {
-      var cfg = MODES[mode] || MODES.slice;
-      MODE = MODES[mode] ? mode : 'slice';
+      reset();
+      var cfg = MODES[mode] || MODES.title;
+      MODE = MODES[mode] ? mode : 'title';
       CUR = cfg;
-      $('keystate').innerHTML = KEYS0.state;
+      $('keystate').innerHTML = cfg.state || KEYS0.state;
       $('keysgame').innerHTML = KEYS0.game;
       $('keystip').innerHTML = KEYS0.tip;
-      $('keysgame').hidden = $('keystip').hidden = false;
+      $('keysgame').hidden = false;
+      $('keystip').hidden = MODE !== 'portals';      /* советы — по карте порталов */
       $('end').hidden = true;
       if (MODE === 'build' || cfg.editor) document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
       var args = cfg.args.slice();
-      args.push('--host-menu');                      /* в меню по Esc — «Main menu»: назад к выбору режима */
-      if (gfx() === 'tc') args.push('--renderer', 'truecolor');
+      if (GFX === 'tc') args.push('--renderer', 'truecolor');
       if (new URLSearchParams(location.search).get('fps')) args.push('--fps');   /* счётчик кадров сразу */
-      $('menu').hidden = true;
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
       if (cfg.freecam) {
@@ -306,6 +288,10 @@
           '<kbd>F3</kbd> — показать, как это делается (потом всё вернётся — повторите сами), <kbd>F2</kbd> — дальше (не получается — сделаю за вас), ' +
           '<kbd>Shift</kbd>+<kbd>F2</kbd> — назад, <kbd>F6</kbd> — список уроков, <kbd>F4</kbd> — свернуть панель, <kbd>F1</kbd> — справка по всем клавишам по-русски. ' +
           'Шаг засчитывается сам. В конце — экзамен: свой уровень с нуля (<kbd>Ctrl</kbd>+<kbd>S</kbd> — сохранить в браузере, <kbd>Ctrl</kbd>+<kbd>E</kbd> — скачать).';
+      }
+      if (cfg.menu) {                                /* главное меню движка: стрелки, Enter, мышь — ему */
+        $('mode').textContent = 'главное меню: стрелки и Enter или мышь';
+        $('canvas').setAttribute('tabindex', '0');
       }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
@@ -416,15 +402,17 @@
           if (/OpenGL|WebGL|GL:|cannot|failed/i.test(t)) $('loadtext').textContent = 'Не запустилось: ' + t + ' — нужен браузер с WebGL2 (свежий Chrome, Safari 15+, Firefox).';
         },
         setStatus: function (t) { if (t) $('loadtext').textContent = t.replace('Downloading data...', 'Загрузка…'); },
-        onMainMenu: function () {                    /* движок остановился: к выбору режима (или сразу следующий) */
+        onStartMode: function (id) {                 /* движок остановился: следующий режим (или «ещё раз») */
           var then = afterLeave;
           afterLeave = null;
-          showMenu();
           if (then) then();
+          else go(id);
         },
+        onMainMenu: function () { Module.onStartMode('title'); },   /* движок без onStartMode (старый) */
         onRuntimeInitialized: function () {
           $('loading').hidden = true;
-          $('menubtn').hidden = false;
+          $('menubtn').hidden = !!cfg.menu;
+          if (cfg.menu || cfg.editor) $('canvas').focus();
           t0 = performance.now();
           clearInterval(statTimer);
           statTimer = setInterval(function () {
@@ -440,17 +428,10 @@
         .catch(function (e) { $('loadtext').textContent = e.message; });
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('#menu button'), function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-mode');
-        history.replaceState(null, '', '?mode=' + mode + '&gfx=' + gfx());
-        start(mode);
-      });
-    });
-    /* после прохода движок стоит: «ещё раз» — новый экземпляр того же режима, «к выбору» — главное меню страницы */
+    /* после прохода движок стоит: «ещё раз» — новый экземпляр того же режима, «в главное меню» — меню движка */
     $('again').addEventListener('click', function () {
       var m = MODE;
-      leave(function () { history.replaceState(null, '', '?mode=' + m + '&gfx=' + gfx()); start(m); });
+      leave(function () { go(m); });
     });
     $('menubtn').addEventListener('click', function () { leave(); });
     $('fsbtn').addEventListener('click', function () {
@@ -470,7 +451,7 @@
     $('back').addEventListener('click', function () { leave(); });
     window.addEventListener('error', function (e) { $('loadtext').textContent = 'Ошибка: ' + e.message; $('loading').hidden = false; });
     var q = new URLSearchParams(location.search).get('mode');
-    if (q && MODES[q]) start(q);
+    start(q && MODES[q] ? q : 'title');               /* DEVLOG #052: сразу главное меню движка (или режим из адреса) */
   </script>
   <script src="offline.js"></script>
 </body>
