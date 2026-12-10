@@ -86,6 +86,7 @@
       <button type="button" data-mode="build">▶ Уровень собирается сам</button>
       <button type="button" data-mode="voxels">▶ Воксели: галерея моделей</button>
       <button type="button" data-mode="net">▶ Сеть: игра на 4 во вкладке (вы и три бота)</button>
+      <button type="button" data-mode="editor">✎ Редактор: порталы, этажи, текстуры (компьютер)</button>
       <div id="gfx">Картинка:
         <label><input type="radio" name="gfx" value="sw8"> классика, 426×240 (по умолчанию)</label>
         <label><input type="radio" name="gfx" value="tc"> true color, 1278×720: свет, тени, свечение</label>
@@ -152,7 +153,9 @@
       /* M10: игра на 4 игроков по сети lockstep — три бота и вы в этой вкладке, между ними имитатор сети
          (задержка 30–50 мс); ведёт бот маршрута, клавиша — управление вам */
       net:     { args: ['--net-local', '4', '--net-lat', '30', '--net-jitter', '20', '--walkthrough', '--takeover'],
-                 title: 'сеть: 4 игрока (lockstep)', takeover: true }
+                 title: 'сеть: 4 игрока (lockstep)', takeover: true },
+      /* M12 «Редактор 2.0»: карта порталов в редакторе — браузер тайлов через прицел, порталы, этажи, перенос */
+      editor:  { args: ['--edit', '--testmap', 'portals'], title: 'редактор: карта порталов', editor: true }
     };
     var MODE = null;
     var $ = function (id) { return document.getElementById(id); };
@@ -184,7 +187,7 @@
     function start(mode) {
       var cfg = MODES[mode] || MODES.slice;
       MODE = MODES[mode] ? mode : 'slice';
-      if (MODE === 'build') document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
+      if (MODE === 'build' || cfg.editor) document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
       var args = cfg.args.slice();
       if (gfx() === 'tc') args.push('--renderer', 'truecolor');
       if (new URLSearchParams(location.search).get('fps')) args.push('--fps');   /* счётчик кадров сразу */
@@ -197,6 +200,25 @@
           '<kbd>Q</kbd> / <kbd>E</kbd> — вниз / вверх, <kbd>F4</kbd> — разрешение больше / меньше, <kbd>F8</kbd> — счётчик кадров.';
         $('keysgame').hidden = true;                 /* клавиши игрока и советы по порталам — не для галереи */
         $('keystip').hidden = true;
+      }
+      if (cfg.editor) {                              /* M12: редактор руками — подсказка по клавишам, клавиши — редактору */
+        $('keystate').innerHTML = '<b>Редактор.</b> <kbd>Enter</kbd> — 2D ↔ 3D, <kbd>F1</kbd> — все клавиши, <kbd>Ctrl</kbd>+<kbd>Z</kbd> — отмена, ' +
+          '<kbd>F9</kbd> — сыграть на этой карте (ещё раз <kbd>F9</kbd> — назад). Правки живут, пока открыта страница.';
+        $('keysgame').innerHTML = '<b>3D</b> (прицел — крестик): <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> полёт, <kbd>E</kbd> / <kbd>Q</kbd> вверх / вниз, ' +
+          'правая кнопка мыши — обзор · <kbd>V</kbd> — выбрать текстуру для поверхности под прицелом · левая кнопка — покрасить кистью · ' +
+          '<kbd>G</kbd> — пипетка · <kbd>K</kbd>, <kbd>K</kbd> — портал: стена + стена или пол + потолок · <kbd>Shift</kbd>+<kbd>K</kbd> — убрать портал · ' +
+          '<kbd>X</kbd> — этаж выше (прицел на потолке) или ниже (на полу) с проёмом · <kbd>PgUp</kbd> / <kbd>PgDn</kbd> — высота пола или потолка';
+        $('keystip').innerHTML = '<b>2D</b>: <kbd>PgUp</kbd> / <kbd>PgDn</kbd> — этажи (остальные бледно), <kbd>L</kbd> — все · пробел — углы нового сектора · ' +
+          'перетаскивание — вершина, стена, сектор целиком · <kbd>K</kbd>, <kbd>K</kbd> — стена-портал · <kbd>X</kbd> — этаж выше · ' +
+          '<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> — копия сектора · розовые стены — порталы, у стены под курсором — пунктир к парной.';
+        $('keys').hidden = false;
+        $('canvas').setAttribute('tabindex', '0');
+        $('canvas').addEventListener('mousedown', function (e) { e.currentTarget.focus(); });
+        $('canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        window.addEventListener('keydown', function (e) {
+          if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace'].indexOf(e.key) >= 0 ||
+              (e.ctrlKey && /^[seqy]$/i.test(e.key))) e.preventDefault();
+        }, true);
       }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
@@ -228,7 +250,7 @@
         arguments: args,
         preRun: [function () {
           /* сохранения (F6/F7, ячейки меню) и settings.cfg — в IndexedDB, переживают перезагрузку; редактору не нужны */
-          if (MODE === 'build') return;
+          if (MODE === 'build' || MODE === 'editor') return;
           var FS = Module.FS;
           args.push('--save-dir', '/save', '--config', '/save/settings.cfg');
           Module.addRunDependency('save');

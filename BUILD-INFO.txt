@@ -1,8 +1,8 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z, commit b08322d (2026-12-09): base game content
-        from free CC0 assets (ADR-0018) — tiles, sounds, footsteps, music for the menu and each map (ADR-0019: BNSOUNDS
-        v2, one pack per track); engine otherwise as main 535367f (2026-12-02): M11 release engineering — saves, settings,
-        Esc menu, accessibility, offline, license 0BSD; + M10 network, M9 GPU and voxels, frame 426x240 16:9 (ADR-0012)
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z, commit 54c4223 (2026-12-10): M12 "Editor 2.0" (ADR-0020,
+        proposed) — tile browser through the crosshair and a brush, floors by height, portals in the editor (link, unlink,
+        floor above/below with an opening, portals follow the geometry), moving walls and sectors, sector copy; on top of
+        main 77dd45e: base game content (CC0 tiles, sounds, footsteps, music for the menu and each map), M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1), unchanged: build_next.js, build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
 content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds, music0..5.bnsounds,
@@ -19,6 +19,10 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
+checked (2026-12-10, Chromium, SwiftShader): the new editor mode (?mode=editor, --edit --testmap portals) starts with the
+         content; 2D: PgUp shows one floor, portal walls pink, WATER/UP labels; Enter, V — the tile browser for the wall
+         under the crosshair (98 tiles); no page errors. Engine checks: build_all — core 34/34, native 45/45, web 35/35,
+         smoke and net_ws PASS
 checked (2026-12-09, Chromium, SwiftShader): all six modes start with the content (the editor robot builds 25 sectors,
          the network game starts for 4); the log shows music track 0 (slice, strider, network) / 2 (portals) / 5 (voxels,
          editor) and all six music packs loaded after the start; offline after the first visit
