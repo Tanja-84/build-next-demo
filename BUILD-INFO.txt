@@ -1,10 +1,10 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #050): water — stepping
-        off a steep bank drops you in over your head, shallow water is knee-deep, after surfacing the head stays above
-        the water; gunshots — the project author's own weapon sounds, layered as in his Saltline (shot variant, room or
-        outdoor echo, delayed shell, bullet impact by material, ricochet, bullet whiz); on top of DEVLOG #049 (M14
-        "Workshop"), #048 (own body in mirrors, M13 slopes and stairs, main menu of the page from the game), M12
-        "Editor 2.0", base game content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z -> main (2026-12-10, DEVLOG #051): "Limit FPS to 60"
+        instead of the vsync item — the engine's own frame limiter (at most 60 frames a second, also in a browser on
+        120-144 Hz screens and when the driver ignores vsync: requestAnimationFrame frames that come too early are
+        skipped); F1 in the Workshop — the editor help in Russian; on top of DEVLOG #050 (water: in over your head or
+        knee-deep; layered gunshots from the author's own sounds), #049 (M14 "Workshop"), #048, M12, base content, M11,
+        M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext), unchanged: build_next.js,
         build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
@@ -27,5 +27,5 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
 checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 47/47, web 36/36, smoke PASS
-         (slice 4622 ticks and portals tour 5258 ticks, hashes = native), net_ws PASS; this page (?mode=slice): base.bnsounds
-         84 sounds and 6 music tracks load, no page errors
+         (slice 4622 ticks and portals tour 5258 ticks, hashes = native; the menu turns "Limit FPS to 60" off and on in a
+         browser), net_ws PASS; this page: ?mode=tutor — F1 shows the Russian help, ?mode=slice — no page errors

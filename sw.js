@@ -19,13 +19,13 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = '98d53351668f9275';
+const VERSION = '70fb71df76bfdf85';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
   ['THIRD-PARTY.txt', '034ebe8585ebe996cd72c5dfef6db1f5060815bd7a2c7ae05a1282cbdaa43843'],
-  ['build_next.js', 'f5ffee31deb18e6bad687889eb224f62a2bea12e922742c226ba6a21e3d4ec78'],
-  ['build_next.wasm', 'd363063e2c4e482829618f94d4863045b9dab7d49afc511229449beda9e3ee96'],
+  ['build_next.js', '16ac631fcfaef24293baa5ee966b7826b24d1e0f641e9e5b16553a8057694c29'],
+  ['build_next.wasm', 'e2845d3d9ee13aeeaef3769cfeda6d36a55b31d14a35c7070e1025f11a6b80dc'],
   ['content/base.bnsounds', '0921510d50363daf5fae32a1ad7175d3c147b7d0ff0d1921bd8eb46984615c55'],
   ['content/base.bntiles', '2a63c78649c96d7e02cc8f751071865ac999db2ff7197d87cfbbb1679d282a1c'],
   ['content/content.txt', '956e14be27a7835d744e5d322c7e37fb674b1e389b979750d5a577b251def3c6'],
@@ -38,7 +38,7 @@ const FILES = [
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
-  ['index.html', 'cfd86a15498bc7d396d5ef9a9a0e45f2bc7b4625c6671a132eba3b5867ae8991'],
+  ['index.html', '3c4de72363b1ff760af9a097cfc3d6a188c8e4f56c207d159371f0928674e0e1'],
   ['manifest.webmanifest', 'bc6bd057dc361f4f0e4b6507aa6aadc270be26ee73ab53f4529933221e226550'],
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],
