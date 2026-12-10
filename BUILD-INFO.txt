@@ -28,6 +28,8 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
-checked (2026-12-10, Chromium, SwiftShader): engine checks — @CHECKS@; this page: opens the engine's main menu,
+checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 48/48 (app_sessions: 12 sessions in one program), web
+         36/36, smoke PASS (page without parameters → the engine's main menu → Games → Play the level → Esc → Main menu;
+         slice 4622 ticks and portals tour 5258 ticks, hashes = native), net_ws PASS; this page: opens the engine's main menu,
          Games → Workshop (keys) starts ?mode=tutor, F10 → Main menu goes back to the main menu; a phone (touch): a tap
          opens Games and starts a mode; no page errors
