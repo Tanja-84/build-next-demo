@@ -1,9 +1,11 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z, commit 54c4223 (2026-12-10): M12 "Editor 2.0" (ADR-0020,
-        proposed) — tile browser through the crosshair and a brush, floors by height, portals in the editor (link, unlink,
-        floor above/below with an opening, portals follow the geometry), moving walls and sectors, sector copy; on top of
-        main 77dd45e: base game content (CC0 tiles, sounds, footsteps, music for the menu and each map), M11, M10, M9
-engine: build/web-release (Emscripten 7.0.1), unchanged: build_next.js, build_next.wasm, offline.js, icon.svg, icon-192.png,
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #048): own body in mirrors
+        (SW8 and GPU; the voxel gallery's free camera gets an avatar at the camera), M13 (ADR-0021, accepted): slopes,
+        ramps, stairs and stairs between floors in the editor (H, Home/End, T, Shift+T, U), main menu of the page from the
+        game (Esc -> Main menu, "☰ Меню"): the engine stops and a new instance starts in the same tab; on top of M12
+        "Editor 2.0", base game content, M11, M10, M9
+engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext), unchanged: build_next.js,
+        build_next.wasm, offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
 content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds, music0..5.bnsounds,
          content.txt; the page fetches tiles and sounds before main(), music after the start (content.txt order);
@@ -16,7 +18,10 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
       are fetched too); M11: --save-dir /save --config /save/settings.cfg on IndexedDB (not in the editor mode), F2-F8, F10,
-      F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js
+      F12 go to the game, no pointer lock while the menu is open, offline.js + sw.js; DEVLOG #048: every mode gets
+      --host-menu, build_next.js is loaded once and createBuildNext(Module) makes an engine per start; Module.onMainMenu
+      shows the mode list again ("☰ Меню" calls Module._bn_web_main_menu()); downloaded files are kept in page memory;
+      IndexedDB through Module.IDBFS
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
 checked (2026-12-10, Chromium, SwiftShader): the new editor mode (?mode=editor, --edit --testmap portals) starts with the

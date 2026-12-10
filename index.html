@@ -50,7 +50,7 @@
                 border-bottom-width: 2px; border-radius: 4px; padding: 2px 5px; }
     #keys b { color: var(--fg); }
     #keys .now { color: var(--ok); font-weight: 600; }
-    #fsbtn { min-width: 0; padding: 2px 10px; font-size: 13px; border-radius: 6px; }
+    #fsbtn, #menubtn { min-width: 0; padding: 2px 10px; font-size: 13px; border-radius: 6px; }
     /* экскурсия на компьютере: картинка, строка состояния и подсказка по клавишам — на одном экране */
     body.tour #about { display: none; }
     body.classic #stage { width: min(100%, calc((100svh - 250px) * 4 / 3)); aspect-ratio: 4 / 3; }
@@ -99,7 +99,8 @@
         проходит собранный уровень. Галерея — объёмные модели из вокселей: камера медленно поворачивается
         сама, клавиша или мышь — управление вам (WASD, мышь). Начинается всё в меньшем разрешении — классика 426×240; <b>F4</b> на ходу включает большее —
         true color 1278×720 на видеокарте (на телефоне может подтормаживать), ещё раз F4 — обратно; <b>F8</b> — счётчик кадров на картинке (во весь экран — сам). <b>Esc</b> — меню:
-        пауза, сохранить и загрузить, настройки (угол обзора, субтитры звуков, мышь, вспышки и тряска), клавиши;
+        пауза, сохранить и загрузить, настройки (угол обзора, субтитры звуков, мышь, вспышки и тряска), клавиши, <b>Main menu</b> —
+        назад сюда, к выбору режима (и кнопка «☰ Меню» под картинкой), без перезагрузки страницы;
         <b>F6</b> / <b>F7</b> — быстро сохранить / загрузить. Сохранения и настройки остаются в браузере. После первого визита демо
         открывается и без интернета, его можно установить как приложение. Звук включится после касания экрана.</p>
     </div>
@@ -119,6 +120,7 @@
     <span id="offline" hidden></span>
     <span id="legal"><a href="LICENSE.txt" title="движок свободный: используйте, меняйте, распространяйте без условий">0BSD</a> ·
       <a href="THIRD-PARTY.txt" title="сторонние компоненты и их лицензии">лицензии</a></span>
+    <button type="button" id="menubtn" hidden title="к выбору режима (в игре — Esc → Main menu)">☰ Меню</button>
     <button type="button" id="fsbtn" hidden>⛶ во весь экран</button>
   </div>
 
@@ -157,8 +159,80 @@
       /* M12 «Редактор 2.0»: карта порталов в редакторе — браузер тайлов через прицел, порталы, этажи, перенос */
       editor:  { args: ['--edit', '--testmap', 'portals'], title: 'редактор: карта порталов', editor: true }
     };
-    var MODE = null;
+    var MODE = null, CUR = null;          /* режим, который играет сейчас (null — главное меню страницы) */
     var $ = function (id) { return document.getElementById(id); };
+    var statTimer = 0, afterLeave = null, engineScript = null;
+    /* подсказки по умолчанию: режимы (редактор, галерея) их меняют, при новом запуске — как было */
+    var KEYS0 = { state: $('keystate').innerHTML, game: $('keysgame').innerHTML, tip: $('keystip').innerHTML };
+
+    /* скачанное — один раз на страницу: при смене режима контент, моды и журнал берутся из памяти */
+    var FILES = {};
+    function fetchBuf(url) {
+      if (!FILES[url]) {
+        FILES[url] = fetch(url).then(function (r) {
+          if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+          return r.arrayBuffer();
+        });
+        FILES[url].catch(function () { delete FILES[url]; });
+      }
+      return FILES[url];
+    }
+    /* движок — фабрика createBuildNext (MODULARIZE): скрипт грузится один раз, экземпляр — на каждый запуск */
+    function loadEngine() {
+      if (!engineScript) engineScript = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'build_next.js';
+        s.onload = resolve;
+        s.onerror = function () { engineScript = null; reject(new Error('Не удалось загрузить движок (build_next.js).')); };
+        document.body.appendChild(s);
+      });
+      return engineScript;
+    }
+
+    /* Главное меню страницы (DEVLOG #048): из игры — Esc → Main menu или кнопка «☰ Меню». Движок останавливается,
+       освобождает видеокарту, звук и клавиатуру и зовёт Module.onMainMenu; следующий режим — новый экземпляр
+       движка в этой же вкладке, без перезагрузки страницы. */
+    function showMenu() {
+      CUR = null;
+      MODE = null;
+      clearInterval(statTimer);
+      if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+      document.body.classList.remove('classic', 'tour');
+      ['keys', 'loading', 'end', 'menubtn', 'fsbtn'].forEach(function (id) { $(id).hidden = true; });
+      $('menu').hidden = false;
+      $('mode').textContent = '';
+      $('time').textContent = $('fps').textContent = $('rus').textContent = '—';
+      $('canvas').setAttribute('tabindex', '-1');
+      history.replaceState(null, '', '?gfx=' + gfx());
+    }
+    function leave(then) {
+      if (!window.Module || !Module._bn_web_main_menu) { showMenu(); if (then) then(); return; }
+      if (!then && CUR && CUR.editor && !confirm('Выйти из редактора? Правки карты пропадут.')) return;
+      afterLeave = then || null;
+      Module._bn_web_main_menu();
+    }
+    /* клавиши и мышь — один раз на страницу, по режиму, который играет сейчас */
+    window.addEventListener('keydown', function (e) {
+      if (!CUR) return;
+      if (/^F([2-8]|10|12)$/.test(e.key)) e.preventDefault();      /* F-клавиши — игре (меню, F6/F7, F4, F8…) */
+      var keys = CUR.editor ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace']
+               : (CUR.takeover || CUR.freecam) ? [' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'] : [];
+      if (keys.indexOf(e.key) >= 0 || (CUR.editor && e.ctrlKey && /^[seqy]$/i.test(e.key))) e.preventDefault();
+    }, true);
+    $('canvas').addEventListener('mousedown', function (e) { if (CUR && CUR.editor) e.currentTarget.focus(); });
+    $('canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* клик по картинке — фокус и захват мыши (захват — только из жеста пользователя); движение
+       захваченной мыши движок считает перехватом управления */
+    $('canvas').addEventListener('click', function (e) {
+      if (!CUR || !(CUR.takeover || CUR.freecam)) return;
+      var c = e.currentTarget;
+      c.focus();
+      if (window.Module && Module._bn_web_menu_open && Module._bn_web_menu_open()) return;   /* в меню мышь свободна */
+      if (document.pointerLockElement !== c && c.requestPointerLock) {
+        var p = c.requestPointerLock();
+        if (p && p.catch) p.catch(function () {});
+      }
+    });
 
     function finish(line) {
       /* «[bn] walkthrough: LEVEL DONE at tick 4631, kills 12/12, health 100» */
@@ -187,8 +261,15 @@
     function start(mode) {
       var cfg = MODES[mode] || MODES.slice;
       MODE = MODES[mode] ? mode : 'slice';
+      CUR = cfg;
+      $('keystate').innerHTML = KEYS0.state;
+      $('keysgame').innerHTML = KEYS0.game;
+      $('keystip').innerHTML = KEYS0.tip;
+      $('keysgame').hidden = $('keystip').hidden = false;
+      $('end').hidden = true;
       if (MODE === 'build' || cfg.editor) document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
       var args = cfg.args.slice();
+      args.push('--host-menu');                      /* в меню по Esc — «Main menu»: назад к выбору режима */
       if (gfx() === 'tc') args.push('--renderer', 'truecolor');
       if (new URLSearchParams(location.search).get('fps')) args.push('--fps');   /* счётчик кадров сразу */
       $('menu').hidden = true;
@@ -207,43 +288,22 @@
         $('keysgame').innerHTML = '<b>3D</b> (прицел — крестик): <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> полёт, <kbd>E</kbd> / <kbd>Q</kbd> вверх / вниз, ' +
           'правая кнопка мыши — обзор · <kbd>V</kbd> — выбрать текстуру для поверхности под прицелом · левая кнопка — покрасить кистью · ' +
           '<kbd>G</kbd> — пипетка · <kbd>K</kbd>, <kbd>K</kbd> — портал: стена + стена или пол + потолок · <kbd>Shift</kbd>+<kbd>K</kbd> — убрать портал · ' +
-          '<kbd>X</kbd> — этаж выше (прицел на потолке) или ниже (на полу) с проёмом · <kbd>PgUp</kbd> / <kbd>PgDn</kbd> — высота пола или потолка';
+          '<kbd>X</kbd> — этаж выше (прицел на потолке) или ниже (на полу) с проёмом · <kbd>PgUp</kbd> / <kbd>PgDn</kbd> — высота пола или потолка · ' +
+          '<b>наклоны:</b> <kbd>H</kbd> — ось наклона (стена или ближайшая к прицелу), <kbd>Home</kbd> / <kbd>End</kbd> — наклонить, ' +
+          '<kbd>T</kbd> — пандус к соседям, <kbd>Shift</kbd>+<kbd>T</kbd> — ступени, <kbd>U</kbd> — сквозной проём на этаж выше';
         $('keystip').innerHTML = '<b>2D</b>: <kbd>PgUp</kbd> / <kbd>PgDn</kbd> — этажи (остальные бледно), <kbd>L</kbd> — все · пробел — углы нового сектора · ' +
           'перетаскивание — вершина, стена, сектор целиком · <kbd>K</kbd>, <kbd>K</kbd> — стена-портал · <kbd>X</kbd> — этаж выше · ' +
-          '<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> — копия сектора · розовые стены — порталы, у стены под курсором — пунктир к парной.';
+          '<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd> — копия сектора · <kbd>H</kbd>, <kbd>T</kbd>, <kbd>Shift</kbd>+<kbd>T</kbd>, <kbd>U</kbd> — ось, пандус, ступени, ' +
+          'сквозной проём · розовые стены — порталы, у стены под курсором — пунктир к парной. «☰ Меню» — к выбору режима.';
         $('keys').hidden = false;
         $('canvas').setAttribute('tabindex', '0');
-        $('canvas').addEventListener('mousedown', function (e) { e.currentTarget.focus(); });
-        $('canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
-        window.addEventListener('keydown', function (e) {
-          if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', 'Tab', '/', "'", 'Backspace'].indexOf(e.key) >= 0 ||
-              (e.ctrlKey && /^[seqy]$/i.test(e.key))) e.preventDefault();
-        }, true);
       }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
         $('keys').hidden = false;
         $('fsbtn').hidden = false;
-        /* клик по картинке — фокус и захват мыши (захват — только из жеста пользователя); движение
-           захваченной мыши движок считает перехватом управления */
-        $('canvas').addEventListener('click', function (e) {
-          var c = e.currentTarget;
-          c.focus();
-          if (window.Module && Module._bn_web_menu_open && Module._bn_web_menu_open()) return;   /* в меню мышь свободна */
-          if (document.pointerLockElement !== c && c.requestPointerLock) {
-            var p = c.requestPointerLock();
-            if (p && p.catch) p.catch(function () {});
-          }
-        });
-        /* пробел, стрелки, PgUp/PgDn, Home — игре, а не прокрутке страницы */
-        window.addEventListener('keydown', function (e) {
-          if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home'].indexOf(e.key) >= 0) e.preventDefault();
-        }, true);
+        $('canvas').setAttribute('tabindex', '0');
       }
-      /* F-клавиши — игре (Esc-меню, F6/F7 сохранения, F4, F8…), а не браузеру; в редакторе — тоже */
-      window.addEventListener('keydown', function (e) {
-        if (/^F([2-8]|10|12)$/.test(e.key)) e.preventDefault();
-      }, true);
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
@@ -255,7 +315,7 @@
           args.push('--save-dir', '/save', '--config', '/save/settings.cfg');
           Module.addRunDependency('save');
           FS.mkdir('/save');
-          FS.mount(IDBFS, {}, '/save');
+          FS.mount(Module.IDBFS, {}, '/save');
           FS.syncfs(true, function (err) {
             if (err) console.error('[demo] IndexedDB: ' + err);
             Module.removeRunDependency('save');
@@ -263,10 +323,8 @@
         }, function () {
           if (!cfg.macro) return;
           Module.addRunDependency('macro');
-          fetch(cfg.macro).then(function (r) {
-            if (!r.ok) throw new Error(cfg.macro + ': HTTP ' + r.status);
-            return r.text();
-          }).then(function (t) {
+          fetchBuf(cfg.macro).then(function (b) {
+            var t = new TextDecoder().decode(b);
             Module.FS.writeFile('/macro.txt', t + '\nkey F9\n');      /* собрано — играть */
           }).catch(function (e) { $('loadtext').textContent = 'Журнал не загрузился: ' + e.message; })
             .then(function () { Module.removeRunDependency('macro'); });
@@ -277,11 +335,12 @@
           if (new URLSearchParams(location.search).get('content') === '0') { args.push('--content', 'none'); return; }
           Module.addRunDependency('content');
           Module.FS.mkdirTree('/content');
+          var M = Module;                            /* музыка приходит после старта — в свой экземпляр */
           function getContent(f) {
-            return fetch('content/' + f).then(function (r) {
-              if (!r.ok) throw new Error('content/' + f + ': HTTP ' + r.status);
-              return r.arrayBuffer();
-            }).then(function (b) { Module.FS.writeFile('/content/' + f, new Uint8Array(b)); return b.byteLength; });
+            return fetchBuf('content/' + f).then(function (b) {
+              if (M.FS) M.FS.writeFile('/content/' + f, new Uint8Array(b));
+              return b.byteLength;
+            });
           }
           var music = [];
           getContent('content.txt').then(function () {
@@ -307,10 +366,7 @@
           var base = 'mods/' + cfg.mod + '/', dir = '/mods/' + cfg.mod;
           Module.FS.mkdirTree(dir);
           function get(f) {
-            return fetch(base + f).then(function (r) {
-              if (!r.ok) throw new Error(base + f + ': HTTP ' + r.status);
-              return r.arrayBuffer();
-            }).then(function (b) { Module.FS.writeFile(dir + '/' + f, new Uint8Array(b)); });
+            return fetchBuf(base + f).then(function (b) { Module.FS.writeFile(dir + '/' + f, new Uint8Array(b)); });
           }
           get('mod.txt').then(function () {
             var text = new TextDecoder().decode(Module.FS.readFile(dir + '/mod.txt'));
@@ -329,7 +385,7 @@
           if (t.indexOf('[bn] takeover:') === 0) {
             $('mode').textContent = 'порталы: управление ваше';
             $('keystate').innerHTML = '<span class="now">Управление ваше.</span> Бот отдал его на том месте, где был. ' +
-              'Начать экскурсию заново — обновить страницу.';
+              'Начать экскурсию заново — <kbd>Esc</kbd> → Main menu (или «☰ Меню») и снова «Порталы».';
           }
           if (t.indexOf('[bn] orbit: stopped') === 0) {
             $('mode').textContent = 'воксели: камера ваша';
@@ -348,10 +404,18 @@
           if (/OpenGL|WebGL|GL:|cannot|failed/i.test(t)) $('loadtext').textContent = 'Не запустилось: ' + t + ' — нужен браузер с WebGL2 (свежий Chrome, Safari 15+, Firefox).';
         },
         setStatus: function (t) { if (t) $('loadtext').textContent = t.replace('Downloading data...', 'Загрузка…'); },
+        onMainMenu: function () {                    /* движок остановился: к выбору режима (или сразу следующий) */
+          var then = afterLeave;
+          afterLeave = null;
+          showMenu();
+          if (then) then();
+        },
         onRuntimeInitialized: function () {
           $('loading').hidden = true;
+          $('menubtn').hidden = false;
           t0 = performance.now();
-          setInterval(function () {
+          clearInterval(statTimer);
+          statTimer = setInterval(function () {
             var s = Module._bn_debug_tick() / 60;
             $('time').textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
             $('fps').textContent = Module._bn_debug_fps();
@@ -360,10 +424,8 @@
           }, 500);
         }
       };
-      var s = document.createElement('script');
-      s.src = 'build_next.js';
-      s.onerror = function () { $('loadtext').textContent = 'Не удалось загрузить движок (build_next.js).'; };
-      document.body.appendChild(s);
+      loadEngine().then(function () { return createBuildNext(window.Module); })
+        .catch(function (e) { $('loadtext').textContent = e.message; });
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('#menu button'), function (b) {
@@ -373,8 +435,12 @@
         start(mode);
       });
     });
-    /* движок после прохода останавливается — заново проще всего перезагрузкой страницы */
-    $('again').addEventListener('click', function () { location.reload(); });
+    /* после прохода движок стоит: «ещё раз» — новый экземпляр того же режима, «к выбору» — главное меню страницы */
+    $('again').addEventListener('click', function () {
+      var m = MODE;
+      leave(function () { history.replaceState(null, '', '?mode=' + m + '&gfx=' + gfx()); start(m); });
+    });
+    $('menubtn').addEventListener('click', function () { leave(); });
     $('fsbtn').addEventListener('click', function () {
       var el = $('stage');
       if (el.requestFullscreen) el.requestFullscreen();
@@ -389,7 +455,7 @@
     }
     document.addEventListener('fullscreenchange', fullscreenChanged);
     document.addEventListener('webkitfullscreenchange', fullscreenChanged);
-    $('back').addEventListener('click', function () { location.href = location.pathname; });
+    $('back').addEventListener('click', function () { leave(); });
     window.addEventListener('error', function (e) { $('loadtext').textContent = 'Ошибка: ' + e.message; $('loading').hidden = false; });
     var q = new URLSearchParams(location.search).get('mode');
     if (q && MODES[q]) start(q);
