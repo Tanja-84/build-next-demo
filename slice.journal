@@ -2789,6 +2789,9 @@ key ENTER
 key DOWN
 text 61
 key ENTER
+key DOWN
+text 1
+key ENTER
 key ESC
 view -1536 -7424 65536
 ptr -1536 -7424
@@ -2824,6 +2827,9 @@ text 7
 key ENTER
 key DOWN
 text 61
+key ENTER
+key DOWN
+text 1
 key ENTER
 key ESC
 view 1536 -7936 8192
@@ -2929,6 +2935,58 @@ key DOWN
 key DOWN
 key DOWN
 text 82
+key ENTER
+key ESC
+view 2688 -3712 65536
+ptr 2688 -3712
+key S
+key TAB
+key DOWN
+key DOWN
+text -304
+key ENTER
+key DOWN
+text 98
+key ENTER
+key DOWN
+text 546
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 14
+key ENTER
+key DOWN
+text 14
+key ENTER
+key DOWN
+text 0
+key ENTER
+key ESC
+view -1536 -7424 65536
+ptr -1536 -7424
+key S
+key TAB
+key DOWN
+key DOWN
+text -304
+key ENTER
+key DOWN
+text 98
+key ENTER
+key DOWN
+text 546
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 14
+key ENTER
+key DOWN
+text 14
+key ENTER
+key DOWN
+text 0
 key ENTER
 key ESC
 view 1024 -1664 8192

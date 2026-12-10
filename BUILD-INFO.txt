@@ -1,19 +1,22 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #052): the engine's own main
-        menu (Games: every mode, Settings, Controls) opens first; a mode chosen there calls Module.onStartMode(id) and the
-        page starts a new engine instance with its arguments and files; Esc -> "Main menu" first in the game menu, F10 in
-        the editor; on top of DEVLOG #051 ("Limit FPS to 60", F1 in Russian in the Workshop), #050 (water, layered
-        gunshots), #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #054): the weapon in hand
+        sits on the bottom edge of the screen; items are picked up from a larger radius (player radius + 96); the floor
+        teleports of the level appear when the red key is taken (the pad rises, a translucent portal with converging
+        arcs above it, "TELEPORT ONLINE"); water surfaces move (a wave over the water tile, SW8 and GPU); a bullet
+        hitting stone sounds like a dry chip; on top of DEVLOG #053 (native defaults; the page is unchanged), #052 (the
+        engine's own main menu: Games, Settings, Controls), #051, #050, #049 (M14 "Workshop"), #048, M12, base content,
+        M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.js,
         build_next.wasm (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content), unchanged: base.bntiles, base.bnsounds (DEVLOG #050: 84 sounds, 1.2 MB), music0..5.bnsounds,
+content: build/web-release/content (target game_content): base.bntiles (new: 95 tiles, portal 98..101), base.bnsounds (new:
+         impact sounds, 84 sounds, 1.2 MB); unchanged: music0..5.bnsounds,
          content.txt; the page fetches tiles and sounds before main(), music after the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice), unchanged; the page appends "key F9"
+slice.journal: build/web-release/slice.journal (edmacro slice, new: the level has 2 portal sprites); the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
@@ -27,9 +30,8 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       the next mode (modes "play" --testmap slice and "strider" with --takeover added; --host-menu no longer passed),
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-         (two striders; regenerated with the M11 bnmaptool — byte for byte the same file)
-checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 48/48 (app_sessions: 12 sessions in one program), web
-         36/36, smoke PASS (page without parameters → the engine's main menu → Games → Play the level → Esc → Main menu;
-         slice 4622 ticks and portals tour 5258 ticks, hashes = native), net_ws PASS; this page: opens the engine's main menu,
-         Games → Workshop (keys) starts ?mode=tutor, F10 → Main menu goes back to the main menu; a phone (touch): a tap
-         opens Games and starts a mode; no page errors
+         (two striders; regenerated for DEVLOG #054: the slice has a keyed teleport and portal sprites)
+checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 49/49 (new: app_utf8_path), web
+         36/36, smoke PASS (gpu check WebGL2: 70 views, PSNR min 38.9 dB; slice 4622 ticks and portals tour 5258 ticks,
+         hashes = native), net_ws PASS; this page: opens the engine's main menu (tiles 102), onStartMode('play') starts the
+         level (47 sprites), the weapon touches the bottom edge; no page errors
