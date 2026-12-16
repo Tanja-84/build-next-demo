@@ -1,23 +1,23 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-16, DEVLOG #057): blood and hits from
-        the author's ROOFRUN pack — the simulation reports each hit (BN_EV_FX: point, material, surface, direction) and
-        a cosmetic layer outside it draws it: dust tinted by the surface, chips that bounce, sparks and a glint on metal,
-        glass shards, a water splash, bullet marks for 8 materials (60 s), blood sprays and jets along the shot, drops
-        that leave spots, chunks on a kick, blood on the wall behind the body, a growing pool under the dead, sparks for
-        machines (drone, strider); smoke from the pistol muzzle; bullets no longer spawn world sprites; on top of
-        DEVLOG #056 (the pack's pistol with reload, kick, shove, zombies), #054, #053, #052 (the engine's own main menu),
-        #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-16, DEVLOG #058): the guns and the
+        grenade of the author's ROOFRUN pack — six guns in hand (BREACH-12 pump shotgun loaded shell by shell, VX-9 SMG,
+        GRD-7 rifle, KR-47, LONGSHOT sniper, P-19 pistol; 476 frames on the pack's rigs), keys 4..9, picked-up guns come
+        loaded, guns and ammo on the slice; the pack's grenade in hand (pin, wind-up throw) and its explosion (fireball,
+        cooling smoke, sparks, debris, a scorch mark on the floor); tile packs compressed with LZ (BNTILES flag 2);
+        on top of DEVLOG #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052
+        (the engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.js,
         build_next.wasm (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content): roofrun.bntiles (new: 372 tiles — 2048..2370 and the hit/blood frames 2400..2551, RLE, 1.36 MB),
-         roofrun.bnsounds (51 sounds, 0.8 MB), content.txt (the two roofrun lines); unchanged: base.bntiles,
-         base.bnsounds, music0..5.bnsounds; the page fetches tiles and sounds before main(), music after the start (content.txt order);
+content: build/web-release/content (target game_content): roofrun.bntiles (new: 913 tiles 76..3235 — the guns and the
+         grenade in hand, their pickups, the explosion; RLE + LZ, 2.69 MB), roofrun.bnsounds (new: 80 sounds, 1.24 MB),
+         base.bntiles (new: LZ, 0.09 MB), content.txt; unchanged: base.bnsounds, music0..5.bnsounds; the page fetches
+         tiles and sounds before main(), music after the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice, unchanged: 4 zombies — 51 sprites); the page appends "key F9"
+slice.journal: build/web-release/slice.journal (edmacro slice, new: + 6 guns and 9 ammo pickups — 66 sprites); the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
@@ -31,8 +31,10 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       the next mode (modes "play" --testmap slice and "strider" with --takeover added; --host-menu no longer passed),
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-         (two striders; regenerated for DEVLOG #056: the slice has 4 zombies); strider.lua — DEVLOG #057: machine = true (sparks, no blood)
-checked (2026-12-16, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (world fx hash
-         0x4acd027df51d3628 = native gcc and clang), smoke PASS (hashes = native: slice 0xff0146134417bb09, portals tour
-         0x71abeeeca2490356), net_ws PASS; this page: ?mode=play loads /content (tiles 2552, roofrun.bnsounds), shots at
-         the far door give sparks, the muzzle smokes after each shot, the magazine empties and reloads; no page errors
+         (two striders; regenerated for DEVLOG #058: the slice has 4 zombies and the pack guns with ammo); strider.lua —
+         DEVLOG #057: machine = true (sparks, no blood)
+checked (2026-12-16, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (explosion
+         fx hash 0x1f2bcfe622ffa644 = native), smoke PASS (hashes = native: slice 0x5085355af2a17719, portals tour
+         0xc563737b17f3edf8; GPU vs SW8 70 views, PSNR >= 38.9 dB), net_ws PASS; this page: ?mode=slice — the bot picks up
+         the LONGSHOT sniper and fights with it; ?mode=play — the P-19 next to the start is picked up loaded (17/17),
+         fires, reloads (18/8 with a round in the chamber), R again inspects; no page errors

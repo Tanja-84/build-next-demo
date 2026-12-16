@@ -19,15 +19,15 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = 'e6c6b7349e388f13';
+const VERSION = 'cade1f32fe55bd13';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
-  ['THIRD-PARTY.txt', 'f9736360023eccb321e8aa39e14fe156af34dcda1489755ebb8e6ee878b514e2'],
-  ['build_next.js', '50f7ccc2864f3097d4cbe7693ebf232318174d16a939bb7c5b8299ac8cff0dcd'],
-  ['build_next.wasm', '2f14c89be42ab5f843abbb8b10d26a8e6e01fb0e7797c8f510731fa5fdd24b04'],
+  ['THIRD-PARTY.txt', '8308079a27bad1832f8a093a00d4f2939b38df766160a1f8a1e461f6533543ed'],
+  ['build_next.js', 'ef7b0db8c15b14b38e1f66ab55c83cd51ea25338d651d456eb7e957addf8ebfb'],
+  ['build_next.wasm', 'c00917f8e6758d94d7c70fac8afe3a983b36d76029eb5ee0effee057883bc015'],
   ['content/base.bnsounds', 'a0b809735a99d84f3d5e378454f7fb063f4e378ab1df143c774ea880589860d1'],
-  ['content/base.bntiles', 'dbed966a1dbf3df7ed057a8a9342ec69df1e7aec7219475616fda70ae9a8ba35'],
+  ['content/base.bntiles', '9700db9bd28c6f25765de6d32d4424cc2aeea218cf77895c92cdd42acd5f81bc'],
   ['content/content.txt', 'f8d47f87b97c8f5d9e93d375517f280e65f7b48a066a2a73031e7d20f3b6df16'],
   ['content/music0.bnsounds', '0a4ca24e197300847c010501e1f77a2329f055c91def60500227b821f804a531'],
   ['content/music1.bnsounds', '7d36431f02616e4eac56174896deb506f854522100f096542b4b81a5d50fd982'],
@@ -35,19 +35,19 @@ const FILES = [
   ['content/music3.bnsounds', '61d7a3e807ddb1ad52ae5468d23972cec7e7e0f45da74eb722403c298b258818'],
   ['content/music4.bnsounds', '212d963987f98f5207db68715d7b1a0b7993c24b6a5d63cfb8a1dec5530f5b6d'],
   ['content/music5.bnsounds', '71299731969fa82977f15408a934e2a93b5d8d4b9d6c99c06318c987e2481949'],
-  ['content/roofrun.bnsounds', '3c651a7405229151bc27fc52fb0dfcbc50bff3c526c2211dbd6f426dffeedf6b'],
-  ['content/roofrun.bntiles', 'dd2d027ce0c6d569f0c1d1a8479a9473cfd8c131fa8114b27f600e952229148a'],
+  ['content/roofrun.bnsounds', '47c93455f511b9c3fae26927e5ab5aa2d8cbf8751094c934774f63d42240d90d'],
+  ['content/roofrun.bntiles', '7c06aa76952d0915320e7b13b3c3b5324ab4d4180fc0a257c2a54567f9185306'],
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
-  ['index.html', '9085b132c5f4732081b3240345ab7e35499d9a236fba1e4666c0bc1a1f171386'],
+  ['index.html', 'bae608ea6a94f552a377b15292dba61ecb1338a54de2e1033941e67ef18d02c7'],
   ['manifest.webmanifest', 'bc6bd057dc361f4f0e4b6507aa6aadc270be26ee73ab53f4529933221e226550'],
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],
   ['mods/strider/strider.lua', '64080793a1e67c463b65e95f4649eb3f27200ee78b154bebe9a562a3bd6fbaba'],
-  ['mods/strider/strider_slice.bnmap', 'f02b30b1bca89dd323226eed3eb367f3f601908e027bf05346f2e0d20fc4f44a'],
+  ['mods/strider/strider_slice.bnmap', 'ae5f274bb02b0681a17c74a77b3e509b5e8380cf9d19b37fd06843441b749955'],
   ['offline.js', '84432a3783e146847fb87b1c47ae08be904758132941538502d53e81109bcd9c'],
-  ['slice.journal', 'dd143c2a4246f19df6779e9732752a3a9296e65a7a86015eadc4df87aae7009c'],
+  ['slice.journal', 'a263270814b833b7f2d35856c9456fd0be0a756d585aa5fc5d14275d19c79a65'],
 ];
 const CACHE = 'bn-' + VERSION;
 const RUNTIME = 'bn-runtime';
