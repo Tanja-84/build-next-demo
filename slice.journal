@@ -3298,6 +3298,109 @@ key DOWN
 text 512
 key ENTER
 key ESC
+view 1536 -4864 8192
+ptr 760 -5900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 2304
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 4352 -4864 16384
+ptr 4650 -4500
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 2304
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 1024
+key ENTER
+key ESC
+view -1792 -4608 8192
+ptr -2650 -5300
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 2304
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 2550 -8600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 2304
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
 view 1024 768 16384
 ptr 600 1000
 key S

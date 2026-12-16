@@ -1,22 +1,22 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-10, DEVLOG #054): the weapon in hand
-        sits on the bottom edge of the screen; items are picked up from a larger radius (player radius + 96); the floor
-        teleports of the level appear when the red key is taken (the pad rises, a translucent portal with converging
-        arcs above it, "TELEPORT ONLINE"); water surfaces move (a wave over the water tile, SW8 and GPU); a bullet
-        hitting stone sounds like a dry chip; on top of DEVLOG #053 (native defaults; the page is unchanged), #052 (the
-        engine's own main menu: Games, Settings, Controls), #051, #050, #049 (M14 "Workshop"), #048, M12, base content,
-        M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-16, DEVLOG #056): the author's ROOFRUN
+        pack in the game (ADR-0023 accepted) — the pack's pistol in hand (137 pixel-art frames: draw, idle, fire x3 with
+        muzzle flash and an ejected casing, last shot, tactical and empty reload, inspect), a 15+1 magazine, R — reload
+        (full magazine: inspect), F — kick, out of ammo the fire button shoves; zombies (5 views: walk, claw, pain,
+        scream, death; the pack's voices) — 4 on the slice; the pack's sounds; BNTILES pack flag 1 (column spans, 6 MB ->
+        1.3 MB); on top of DEVLOG #054, #053, #052 (the engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048,
+        M12, base content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.js,
         build_next.wasm (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content): base.bntiles (new: 95 tiles, portal 98..101), base.bnsounds (new:
-         impact sounds, 84 sounds, 1.2 MB); unchanged: music0..5.bnsounds,
-         content.txt; the page fetches tiles and sounds before main(), music after the start (content.txt order);
+content: build/web-release/content (target game_content): roofrun.bntiles (new: 225 tiles 2048..2370, RLE, 1.3 MB),
+         roofrun.bnsounds (new: 51 sounds, 0.8 MB), content.txt (new: the two roofrun lines); unchanged: base.bntiles,
+         base.bnsounds, music0..5.bnsounds; the page fetches tiles and sounds before main(), music after the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice, new: the level has 2 portal sprites); the page appends "key F9"
+slice.journal: build/web-release/slice.journal (edmacro slice, new: 4 zombies — 51 sprites); the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
@@ -30,8 +30,8 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       the next mode (modes "play" --testmap slice and "strider" with --takeover added; --host-menu no longer passed),
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-         (two striders; regenerated for DEVLOG #054: the slice has a keyed teleport and portal sprites)
-checked (2026-12-10, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 49/49 (new: app_utf8_path), web
-         36/36, smoke PASS (gpu check WebGL2: 70 views, PSNR min 38.9 dB; slice 4622 ticks and portals tour 5258 ticks,
-         hashes = native), net_ws PASS; this page: opens the engine's main menu (tiles 102), onStartMode('play') starts the
-         level (47 sprites), the weapon touches the bottom edge; no page errors
+         (two striders; regenerated for DEVLOG #056: the slice has 4 zombies)
+checked (2026-12-16, Chromium, SwiftShader): engine checks — build_all: core 35/35, native 49/49, web 36/36, smoke PASS
+         (hashes = native: slice 0x3a253e1601cf4c25, portals tour 0x71abeeeca2490356), net_ws PASS (61 hash checks, no
+         desync); this page: ?mode=play loads /content (tiles 2371, roofrun.bnsounds), the pistol idles, fires (casing,
+         flash, 15/33 -> 13/33), reloads (16/28), inspects, kicks, empties the magazine and reloads; no page errors
