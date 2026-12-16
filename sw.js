@@ -19,13 +19,13 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = 'ffa2f98b65aecf8f';
+const VERSION = 'e6c6b7349e388f13';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
   ['THIRD-PARTY.txt', 'f9736360023eccb321e8aa39e14fe156af34dcda1489755ebb8e6ee878b514e2'],
-  ['build_next.js', '3167b13f6a81bce984a2e8f6c6ee8ee77c12938024c2f5bff4b4c80c6372f152'],
-  ['build_next.wasm', 'e0df22ff59deea2f1002363c23e33316c23114e3902685f7b1a6f633e47ac116'],
+  ['build_next.js', '50f7ccc2864f3097d4cbe7693ebf232318174d16a939bb7c5b8299ac8cff0dcd'],
+  ['build_next.wasm', '2f14c89be42ab5f843abbb8b10d26a8e6e01fb0e7797c8f510731fa5fdd24b04'],
   ['content/base.bnsounds', 'a0b809735a99d84f3d5e378454f7fb063f4e378ab1df143c774ea880589860d1'],
   ['content/base.bntiles', 'dbed966a1dbf3df7ed057a8a9342ec69df1e7aec7219475616fda70ae9a8ba35'],
   ['content/content.txt', 'f8d47f87b97c8f5d9e93d375517f280e65f7b48a066a2a73031e7d20f3b6df16'],
@@ -36,7 +36,7 @@ const FILES = [
   ['content/music4.bnsounds', '212d963987f98f5207db68715d7b1a0b7993c24b6a5d63cfb8a1dec5530f5b6d'],
   ['content/music5.bnsounds', '71299731969fa82977f15408a934e2a93b5d8d4b9d6c99c06318c987e2481949'],
   ['content/roofrun.bnsounds', '3c651a7405229151bc27fc52fb0dfcbc50bff3c526c2211dbd6f426dffeedf6b'],
-  ['content/roofrun.bntiles', 'bc92e94e1ca394375ff375905502f8ad927f74c1de81d8cc92dca3b076adc5bb'],
+  ['content/roofrun.bntiles', 'dd2d027ce0c6d569f0c1d1a8479a9473cfd8c131fa8114b27f600e952229148a'],
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
@@ -44,7 +44,7 @@ const FILES = [
   ['manifest.webmanifest', 'bc6bd057dc361f4f0e4b6507aa6aadc270be26ee73ab53f4529933221e226550'],
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],
-  ['mods/strider/strider.lua', '69bf10438aaf1cb30d53c7b4c3c320abeba88bf83b522da279247295e2620c10'],
+  ['mods/strider/strider.lua', '64080793a1e67c463b65e95f4649eb3f27200ee78b154bebe9a562a3bd6fbaba'],
   ['mods/strider/strider_slice.bnmap', 'f02b30b1bca89dd323226eed3eb367f3f601908e027bf05346f2e0d20fc4f44a'],
   ['offline.js', '84432a3783e146847fb87b1c47ae08be904758132941538502d53e81109bcd9c'],
   ['slice.journal', 'dd143c2a4246f19df6779e9732752a3a9296e65a7a86015eadc4df87aae7009c'],
