@@ -19,7 +19,7 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = '60e44b0ab94e3c4b';
+const VERSION = 'd85f7f76125eeb77';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
@@ -40,7 +40,7 @@ const FILES = [
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
-  ['index.html', 'f5e345546fed18c2a1bb34d828a8095fd97ffe84f6ff9a41dc853ed3cbe42e53'],
+  ['index.html', '95d83c4a853de3a165f2dd61ed023507679bffcfccd719aadd7004eedd6c42fa'],
   ['manifest.webmanifest', 'bc6bd057dc361f4f0e4b6507aa6aadc270be26ee73ab53f4529933221e226550'],
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],

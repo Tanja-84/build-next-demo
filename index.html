@@ -416,6 +416,7 @@
           t0 = performance.now();
           clearInterval(statTimer);
           statTimer = setInterval(function () {
+            if (typeof Module._bn_debug_tick !== 'function') return;   /* следующий режим ещё грузится */
             var s = Module._bn_debug_tick() / 60;
             $('time').textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
             $('fps').textContent = Module._bn_debug_fps();
