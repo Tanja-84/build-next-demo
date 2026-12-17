@@ -3305,7 +3305,7 @@ key TAB
 key DOWN
 key DOWN
 key DOWN
-text 2304
+text 3328
 key ENTER
 key DOWN
 key DOWN
@@ -3332,7 +3332,7 @@ key TAB
 key DOWN
 key DOWN
 key DOWN
-text 2304
+text 3584
 key ENTER
 key DOWN
 key DOWN
@@ -3359,7 +3359,7 @@ key TAB
 key DOWN
 key DOWN
 key DOWN
-text 2304
+text 3456
 key ENTER
 key DOWN
 key DOWN
@@ -3376,6 +3376,33 @@ key ENTER
 key ESC
 view 1536 -7936 8192
 ptr 2550 -8600
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 3712
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 1536 -4864 8192
+ptr 1700 -5700
 key S
 key TAB
 key DOWN
