@@ -19,13 +19,13 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = '055bdad0dd8a874c';
+const VERSION = '8b66ee8445f297c2';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
   ['THIRD-PARTY.txt', '17cc5c3d7658496f9b3045c6552575252ce5dd72c1a2802520943a3d093a00b3'],
-  ['build_next.js', '0b6d339231ddc56aff923ca1f258c87eaa1ccc2707351d3578f2292559dbcec2'],
-  ['build_next.wasm', '146ae0f5cd05901eeb2964df4753bddd22a9d36e5aa460c0ca0c8d3e90726774'],
+  ['build_next.js', 'bc1212dfe12258c866b107e6b69c953ecdf1ee7cf56db8575a9e14dd4dd198bb'],
+  ['build_next.wasm', 'add6e1d0cf9deab5dc048e2d6196a6ee84fdbb1c1ac8b26bfd92aa3fada81b59'],
   ['content/base.bnsounds', 'a0b809735a99d84f3d5e378454f7fb063f4e378ab1df143c774ea880589860d1'],
   ['content/base.bntiles', '9700db9bd28c6f25765de6d32d4424cc2aeea218cf77895c92cdd42acd5f81bc'],
   ['content/content.txt', 'f8d47f87b97c8f5d9e93d375517f280e65f7b48a066a2a73031e7d20f3b6df16'],

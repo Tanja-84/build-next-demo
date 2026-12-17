@@ -1,9 +1,9 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #063): wider doors and
-        corridors — on the slice the doors D1, D2, D35 and the gate G34 are 512 wide (were 256), the flickering corridor
-        R2 is 768 (was 512); on the portals map the passage D and the ramps are 768, the three-turn loop is 832; on top of
-        DEVLOG #062 (crawling zombies that grab the leg), #061 (machete and fire axe: V, light blows in a row, heavy
-        blow, block on the right mouse button),
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #064): guns in every mode —
+        "Bot plays the level" and "Level builds itself" can be taken over with a key; in the voxel gallery a key or the
+        mouse lets you play the hero with your guns in front of the mirror (N — free camera); lamps on the portals map
+        and in the gallery break and put their light out, barrels explode; on top of
+        DEVLOG #063 (wider doors and corridors), #062 (crawling zombies that grab the leg), #061 (machete and fire axe),
         #060 (zombie voices by kind, head shots, aiming down the sights, sniper scope), #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
         grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the
         engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
@@ -18,8 +18,8 @@ content: build/web-release/content (target game_content): unchanged: roofrun.bnt
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice, new: wider doors and corridor R2 — 71 sprites); the page appends "key F9"
-page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
+slice.journal: build/web-release/slice.journal (edmacro slice, unchanged since #063: wider doors and corridor R2 — 71 sprites); the page appends "key F9"
+page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough --takeover (DEVLOG #064); portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
       are fetched too); M11: --save-dir /save --config /save/settings.cfg on IndexedDB (not in the editor mode), F2-F8, F10,
