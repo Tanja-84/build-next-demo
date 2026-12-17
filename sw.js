@@ -19,13 +19,13 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = '8b66ee8445f297c2';
+const VERSION = '0610b1a0b7bf02ff';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
   ['THIRD-PARTY.txt', '17cc5c3d7658496f9b3045c6552575252ce5dd72c1a2802520943a3d093a00b3'],
   ['build_next.js', 'bc1212dfe12258c866b107e6b69c953ecdf1ee7cf56db8575a9e14dd4dd198bb'],
-  ['build_next.wasm', 'add6e1d0cf9deab5dc048e2d6196a6ee84fdbb1c1ac8b26bfd92aa3fada81b59'],
+  ['build_next.wasm', 'b779415879291bcfa2a9273c48383a0dcef076848353090e70b210603a1265cb'],
   ['content/base.bnsounds', 'a0b809735a99d84f3d5e378454f7fb063f4e378ab1df143c774ea880589860d1'],
   ['content/base.bntiles', '9700db9bd28c6f25765de6d32d4424cc2aeea218cf77895c92cdd42acd5f81bc'],
   ['content/content.txt', 'f8d47f87b97c8f5d9e93d375517f280e65f7b48a066a2a73031e7d20f3b6df16'],
@@ -35,8 +35,8 @@ const FILES = [
   ['content/music3.bnsounds', '61d7a3e807ddb1ad52ae5468d23972cec7e7e0f45da74eb722403c298b258818'],
   ['content/music4.bnsounds', '212d963987f98f5207db68715d7b1a0b7993c24b6a5d63cfb8a1dec5530f5b6d'],
   ['content/music5.bnsounds', '71299731969fa82977f15408a934e2a93b5d8d4b9d6c99c06318c987e2481949'],
-  ['content/roofrun.bnsounds', 'f2c98d6322b356faf5012eb9d3c8430e3e7e86fbff7a1727c0a5a7512fddf65d'],
-  ['content/roofrun.bntiles', 'c7867cafc1b0568b61427098038f078167cbe37d64e4645988ebf32a8b53759e'],
+  ['content/roofrun.bnsounds', 'd5397b5c8d2cb50cc7167333ec3ee1f5243016983d6a4ffd647a25b830bf8950'],
+  ['content/roofrun.bntiles', 'e1f805973ac2248e6417e20c287891d3e30d5d626fbc5511313f1f44e2663893'],
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
@@ -45,9 +45,9 @@ const FILES = [
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],
   ['mods/strider/strider.lua', '64080793a1e67c463b65e95f4649eb3f27200ee78b154bebe9a562a3bd6fbaba'],
-  ['mods/strider/strider_slice.bnmap', '4f218ca6c56989def1c67ea7d1f6935b8370827d40358c2fd71c4d51ed0964a5'],
+  ['mods/strider/strider_slice.bnmap', '9b3aa07de3d767a109335283940449476a590080fc8693e004de060da693824f'],
   ['offline.js', '84432a3783e146847fb87b1c47ae08be904758132941538502d53e81109bcd9c'],
-  ['slice.journal', 'e354c2a4ae23161197de5b1ff9a255e71dbe75ce4405c3e57136020f82453f3b'],
+  ['slice.journal', '996b00e68507d30bfde4ad30b9eefdb49905ea78476373142e3e3df086f80c6c'],
 ];
 const CACHE = 'bn-' + VERSION;
 const RUNTIME = 'bn-runtime';
