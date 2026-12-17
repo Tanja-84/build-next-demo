@@ -123,11 +123,11 @@
       /* M8: бот водит экскурсию по кругу; игровая клавиша, колесо или мышь — управление человеку */
       portals: { args: ['--testmap', 'portals', '--walkthrough', '--takeover'], title: 'порталы: экскурсия', takeover: true },
       slice:   { args: ['--walkthrough'], title: 'уровень «вертикальный срез»' },
-      /* DEVLOG #066: PLAY THE LEVEL STRIDER — первый пункт Games; играете вы, 10 с без клавиатуры (мышь не в счёт) —
-         на экране отсчёт, дальше играет осторожный бот с вашего места; любая клавиша — управление снова ваше */
+      /* DEVLOG #066–#067: PLAY THE LEVEL STRIDER — первый пункт Games; играете вы, 10 с без клавиатуры и мыши —
+         на экране отсчёт, дальше играет осторожный бот с вашего места; клавиша или мышь — управление снова ваше */
       strider: { args: ['--mod', '/mods/strider', '--autoplay', '10'], mod: 'strider', title: 'PLAY THE LEVEL STRIDER', takeover: true,
-                 state: 'Играете <b>вы</b>, впереди шагоходы. Не трогайте клавиатуру 10 секунд — пойдёт отсчёт, и дальше играет ' +
-                        '<b>бот</b>; любая клавиша — управление снова ваше. Клик по картинке захватывает мышь, <kbd>Esc</kbd> — меню.' },
+                 state: 'Играете <b>вы</b>, впереди шагоходы. Не трогайте клавиатуру и мышь 10 секунд — пойдёт отсчёт, и дальше играет ' +
+                        '<b>бот</b>; клавиша, щелчок или движение мыши — управление снова ваше. Клик по картинке захватывает мышь, <kbd>Esc</kbd> — меню.' },
       /* журнал действий редактора (его пишет робот-пользователь при сборке движка); в конце —
          F9: игра на собранной карте, а --walkthrough отдаёт её боту */
       build:   { args: ['--edit', '--new-map', '--edit-macro', '/macro.txt', '--macro-speed', '4', '--walkthrough'],
@@ -392,7 +392,7 @@
           }
           /* DEVLOG #066: «[bn] autoplay: nobody touched the keyboard for 10 s - the bot plays …», «… - you play» */
           if (t.indexOf('[bn] autoplay:') === 0) $('mode').textContent = /you play$/.test(t) ? 'PLAY THE LEVEL STRIDER: играете вы'
-                                                                                             : 'PLAY THE LEVEL STRIDER: играет бот (любая клавиша — ваше)';
+                                                                                             : 'PLAY THE LEVEL STRIDER: играет бот (клавиша или мышь — ваше)';
           var lap = /tour: lap (\d+) done/.exec(t);
           if (lap) $('mode').textContent = 'порталы: экскурсия, круг ' + (Number(lap[1]) + 1);
           /* «[bn] editor macro done: 25 sectors, 158 walls, 45 sprites, 0 bad line(s), 0 refusal(s)» */
