@@ -1,26 +1,28 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #065): the BREACH-12 shotgun
-        and its shells lie in the start bunker of the slice (and of the Strider mod), its shot is heavy (two layers,
-        louder than the pistol); the GRD-7 and VX-9 red-dot sights are see-through when aiming, with the red dot in
-        the middle; the muzzle flash when aiming sits at the muzzle, behind the gun; the hero in the mirror holds the
-        gun straight, like the player; on top of
-        DEVLOG #064 (guns in every mode, the hero in the gallery, lamps and barrels as targets),
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #066): Games starts
+        with PLAY THE LEVEL STRIDER (the title pulses white <-> red; the slice with the Strider mod, you play: 10 s
+        without the keyboard - the last 5 counted down on the screen - and the careful bot plays from where you stand,
+        any key gives the control back), "Play the level" is gone, "Level builds itself" is last; the careful bot
+        aims at the visible part of the body, picks up every new gun and uses it, moves and turns smoothly; no
+        vertical autoaim - a shot above the head misses; no panel square in the sky above the hub teleport; on top of
+        DEVLOG #065 (BREACH-12 in the slice, red-dot sights, muzzle flash when aiming, the hero in the mirror),
+        #064 (guns in every mode, the hero in the gallery, lamps and barrels as targets),
         #063 (wider doors and corridors), #062 (crawling zombies that grab the leg), #061 (machete and fire axe),
         #060 (zombie voices by kind, head shots, aiming down the sights, sniper scope), #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
         grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the
         engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
-engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.wasm
-        (new); unchanged: build_next.js, offline.js, icon.svg, icon-192.png,
+engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.wasm,
+        build_next.js (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content): roofrun.bntiles (new: 1932 tiles 76..4445, RLE + LZ,
-         4.61 MB — aiming frames of GRD-7 and VX-9, aiming flash, hero body), roofrun.bnsounds (new: 145 sounds,
-         2.33 MB — shotgun shot); unchanged: base.bntiles, base.bnsounds, music0..5.bnsounds; the page fetches tiles and sounds before main(), music after
-         the start (content.txt order);
+content: build/web-release/content (target game_content): unchanged since DEVLOG #065 — roofrun.bntiles (1932 tiles
+         76..4445, RLE + LZ, 4.61 MB), roofrun.bnsounds (145 sounds, 2.33 MB), base.bntiles, base.bnsounds,
+         music0..5.bnsounds; the page fetches tiles and sounds before main(), music after the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice, new in #065: the shotgun and shells in the start bunker — 73 sprites); the page appends "key F9"
+slice.journal: build/web-release/slice.journal (edmacro slice, new in #066: the sky over the teleport pad P3 — world hash
+               0x1ab5614b1cd7180b, 73 sprites); the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough --takeover (DEVLOG #064); portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
@@ -31,13 +33,15 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       IndexedDB through Module.IDBFS; DEVLOG #049: mode "tutor" (?mode=tutor): --tutorial, the exam map in IndexedDB
       (--save /save/tutorial.bnmap), F1 and F9 also go to the editor; DEVLOG #052: no mode buttons — the page starts
       mode "title" (--title --testmap voxels --cam ... --orbit: the engine's main menu), Module.onStartMode(id) starts
-      the next mode (modes "play" --testmap slice and "strider" with --takeover added; --host-menu no longer passed),
+      the next mode (DEVLOG #066: mode "play" removed, "strider" = --mod /mods/strider --autoplay 10, the page line shows
+      who plays from "[bn] autoplay:" lines; --host-menu no longer passed),
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
-mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
-         (two striders; regenerated for DEVLOG #065: the slice has the shotgun and shells in the start bunker); strider.lua —
-         DEVLOG #057: machine = true (sparks, no blood)
+mod map: strider_slice.bnmap = the main build's one: bnmaptool gen slice + bnmaptool sprite 1000:1600:-5500:512:48
+         1000:4400:-5200:1024:48 1000:2300:-8300:512:48 (three striders; regenerated for DEVLOG #066: the sky over the
+         teleport pad P3); strider.lua — DEVLOG #057: machine = true (sparks, no blood)
 checked (2026-12-17, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
-         688 091 of 720 000), smoke PASS (hashes = native: slice 0x211fb95455f7a3b5, portals tour 0x13a9f94332a3c90d; GPU vs SW8:
-         slice tour 99.92 %, portals tour 99.91 % of pixels, 30 true color views PSNR >= 41.9 dB), net_ws PASS; this page:
-         ?mode=slice — 73 sprites (the shotgun and shells in the start bunker), 19 enemies; ?mode=strider —
-         76 sprites, 22 enemies (strider 3); no page errors
+         693 186 of 720 000), smoke PASS (hashes = native: slice 0xcf2727c13dfe0cd6 in 9981 ticks, portals tour
+         0x13a9f94332a3c90d; editor slice 0x1ab5614b1cd7180b; 70 WebGL2 views PSNR >= 38.9 dB), net_ws PASS; native
+         --gpu-check: slice tour 99.96 %, portals tour 99.94 % of pixels; this page: ?mode=strider — 76 sprites, 22 enemies (strider 3),
+         the bot plays after 10 s without the keyboard (tick 599), the page line "PLAY THE LEVEL STRIDER: играет бот",
+         a click gives the control back ("играете вы"); ?mode=title and ?mode=slice — no page errors

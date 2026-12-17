@@ -19,13 +19,13 @@
  * service worker не получает, браузер его там запрещает.
  */
 'use strict';
-const VERSION = '0610b1a0b7bf02ff';
+const VERSION = 'ed6119b41d22165a';
 const START = 'index.html';            /* страница игры: «./» — она же, если это index.html */
 const FILES = [
   ['LICENSE.txt', '792d315c50d2c8e567ea34b44b25cef9344f3459e4b04e9adde992138bf3f8fa'],
   ['THIRD-PARTY.txt', '17cc5c3d7658496f9b3045c6552575252ce5dd72c1a2802520943a3d093a00b3'],
-  ['build_next.js', 'bc1212dfe12258c866b107e6b69c953ecdf1ee7cf56db8575a9e14dd4dd198bb'],
-  ['build_next.wasm', 'b779415879291bcfa2a9273c48383a0dcef076848353090e70b210603a1265cb'],
+  ['build_next.js', '8457af370f01eb364f41a9e41e0b8ec0ae5cc862e1f784082391717d5f11a5b3'],
+  ['build_next.wasm', '643c333663ec8587481b9fba806e119fda2a7904c3d1c97f4b8a4be4de3d4a23'],
   ['content/base.bnsounds', 'a0b809735a99d84f3d5e378454f7fb063f4e378ab1df143c774ea880589860d1'],
   ['content/base.bntiles', '9700db9bd28c6f25765de6d32d4424cc2aeea218cf77895c92cdd42acd5f81bc'],
   ['content/content.txt', 'f8d47f87b97c8f5d9e93d375517f280e65f7b48a066a2a73031e7d20f3b6df16'],
@@ -40,14 +40,14 @@ const FILES = [
   ['icon-192.png', '78ae978eb88bb0380259b8f2f2a4c73ff39c5c8f3b7a847c7fa7d5701c3ecb02'],
   ['icon-512.png', '8ce7b45f5eae5adc9d5f68f27510784b5087ae9a8a5171163930fd16b05dceb6'],
   ['icon.svg', '424217bf8559b2eccfd335440dc66a85b112326041f7a650ba8c2ce2a862d57a'],
-  ['index.html', '73cdab65f3734fc9c651955856d8ede711dfeb19e7af0ccff7588449c5cb518a'],
+  ['index.html', 'b3e83b9f690ff18af60ebe218380b7618d0eea28f4f83f314de51af4f4d9a27c'],
   ['manifest.webmanifest', 'bc6bd057dc361f4f0e4b6507aa6aadc270be26ee73ab53f4529933221e226550'],
   ['mods/strider/mod.txt', '04348231debef01601916ebe03ea3bea8f509445817a9027737e5eea5de591bb'],
   ['mods/strider/strider.bntiles', 'ca3909c34ccb7c3aca0db183c756c7f0fcc6dcff2a476fb3fe9ef602f653b449'],
   ['mods/strider/strider.lua', '64080793a1e67c463b65e95f4649eb3f27200ee78b154bebe9a562a3bd6fbaba'],
-  ['mods/strider/strider_slice.bnmap', '9b3aa07de3d767a109335283940449476a590080fc8693e004de060da693824f'],
+  ['mods/strider/strider_slice.bnmap', 'c63c207857b0ba9eea0aca7f3df8547e41965813aa13750ace4164427ff97dd3'],
   ['offline.js', '84432a3783e146847fb87b1c47ae08be904758132941538502d53e81109bcd9c'],
-  ['slice.journal', '996b00e68507d30bfde4ad30b9eefdb49905ea78476373142e3e3df086f80c6c'],
+  ['slice.journal', '660ca4bf79a9cf9151a4407a01b6b487f7ac7f98fb2601ff5623889e1f37449f'],
 ];
 const CACHE = 'bn-' + VERSION;
 const RUNTIME = 'bn-runtime';

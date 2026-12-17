@@ -506,10 +506,17 @@ key DOWN
 text -256
 key ENTER
 key DOWN
-text 2
+text 4
 key ENTER
 key DOWN
 text 36
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 1
 key ENTER
 key ESC
 ptr 3200 -5117
