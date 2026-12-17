@@ -3428,6 +3428,60 @@ key DOWN
 text 512
 key ENTER
 key ESC
+view 1024 -1664 8192
+ptr 900 -1900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 4004
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
+view 1536 -7936 8192
+ptr 2250 -7900
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 4004
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+text 512
+key ENTER
+key ESC
 view 1024 768 16384
 ptr 600 1000
 key S
