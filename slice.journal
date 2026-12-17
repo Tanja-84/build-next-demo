@@ -2,9 +2,9 @@
 view -1408 -4096 2286
 ptr 0 -6400
 key SPACE
-ptr 1408 -6400
+ptr 1280 -6400
 key SPACE
-ptr 1664 -6400
+ptr 1792 -6400
 key SPACE
 ptr 3072 -6400
 key SPACE
@@ -14,15 +14,15 @@ ptr 3072 -4608
 key SPACE
 ptr 3072 -3328
 key SPACE
-ptr 1152 -3328
+ptr 1280 -3328
 key SPACE
-ptr 896 -3328
+ptr 768 -3328
 key SPACE
 ptr 0 -3328
 key SPACE
-ptr 0 -4864
+ptr 0 -4736
 key SPACE
-ptr 0 -5120
+ptr 0 -5248
 key SPACE
 ptr 0 -6400
 key SPACE
@@ -31,9 +31,9 @@ ptr -3328 -5632
 key SPACE
 ptr -256 -5632
 key SPACE
-ptr -256 -5120
+ptr -256 -5248
 key SPACE
-ptr -256 -4864
+ptr -256 -4736
 key SPACE
 ptr -256 -3584
 key SPACE
@@ -52,9 +52,9 @@ ptr 2560 -9216
 key SPACE
 ptr 2560 -6656
 key SPACE
-ptr 1664 -6656
+ptr 1792 -6656
 key SPACE
-ptr 1408 -6656
+ptr 1280 -6656
 key SPACE
 ptr 512 -6656
 key SPACE
@@ -74,9 +74,9 @@ key SPACE
 wait 12
 ptr 0 0
 key SPACE
-ptr 896 0
+ptr 768 0
 key SPACE
-ptr 1152 0
+ptr 1280 0
 key SPACE
 ptr 2048 0
 key SPACE
@@ -140,27 +140,27 @@ key SPACE
 ptr -8192 -7680
 key SPACE
 wait 12
+ptr 640 -3072
+key SPACE
 ptr 768 -3072
-key SPACE
-ptr 896 -3072
-key SPACE
-ptr 1152 -3072
 key SPACE
 ptr 1280 -3072
 key SPACE
+ptr 1408 -3072
+key SPACE
+ptr 1408 -256
+key SPACE
 ptr 1280 -256
-key SPACE
-ptr 1152 -256
-key SPACE
-ptr 896 -256
 key SPACE
 ptr 768 -256
 key SPACE
-ptr 768 -1664
+ptr 640 -256
 key SPACE
-ptr 768 -1920
+ptr 640 -1664
 key SPACE
-ptr 768 -3072
+ptr 640 -1920
+key SPACE
+ptr 640 -3072
 key SPACE
 wait 12
 ptr -2304 -5120
@@ -218,19 +218,19 @@ key SPACE
 ptr 1280 -8960
 key SPACE
 wait 12
-ptr -512 -2176
+ptr -640 -2176
 key SPACE
-ptr 512 -2176
+ptr 384 -2176
 key SPACE
-ptr 512 -1920
+ptr 384 -1920
 key SPACE
-ptr 512 -1664
+ptr 384 -1664
 key SPACE
-ptr 512 -1408
+ptr 384 -1408
 key SPACE
-ptr -512 -1408
+ptr -640 -1408
 key SPACE
-ptr -512 -2176
+ptr -640 -2176
 key SPACE
 wait 12
 ptr 1280 -9728
@@ -244,6 +244,28 @@ key SPACE
 ptr 1280 -9728
 key SPACE
 wait 12
+ptr 768 -256
+key SPACE
+ptr 1280 -256
+key SPACE
+ptr 1280 0
+key SPACE
+ptr 768 0
+key SPACE
+ptr 768 -256
+key SPACE
+wait 12
+ptr 768 -3328
+key SPACE
+ptr 1280 -3328
+key SPACE
+ptr 1280 -3072
+key SPACE
+ptr 768 -3072
+key SPACE
+ptr 768 -3328
+key SPACE
+wait 12
 ptr 3072 -5120
 key SPACE
 ptr 3328 -5120
@@ -255,37 +277,37 @@ key SPACE
 ptr 3072 -5120
 key SPACE
 wait 12
-ptr 896 -256
+ptr -256 -5248
 key SPACE
-ptr 1152 -256
+ptr 0 -5248
 key SPACE
-ptr 1152 0
+ptr 0 -4736
 key SPACE
-ptr 896 0
+ptr -256 -4736
 key SPACE
-ptr 896 -256
-key SPACE
-wait 12
-ptr 512 -1920
-key SPACE
-ptr 768 -1920
-key SPACE
-ptr 768 -1664
-key SPACE
-ptr 512 -1664
-key SPACE
-ptr 512 -1920
+ptr -256 -5248
 key SPACE
 wait 12
-ptr 896 -3328
+ptr 1280 -6656
 key SPACE
-ptr 1152 -3328
+ptr 1792 -6656
 key SPACE
-ptr 1152 -3072
+ptr 1792 -6400
 key SPACE
-ptr 896 -3072
+ptr 1280 -6400
 key SPACE
-ptr 896 -3328
+ptr 1280 -6656
+key SPACE
+wait 12
+ptr 384 -1920
+key SPACE
+ptr 640 -1920
+key SPACE
+ptr 640 -1664
+key SPACE
+ptr 384 -1664
+key SPACE
+ptr 384 -1920
 key SPACE
 wait 12
 ptr 2560 -3840
@@ -310,17 +332,6 @@ key SPACE
 ptr 4224 -5888
 key SPACE
 wait 12
-ptr -256 -5120
-key SPACE
-ptr 0 -5120
-key SPACE
-ptr 0 -4864
-key SPACE
-ptr -256 -4864
-key SPACE
-ptr -256 -5120
-key SPACE
-wait 12
 ptr -1664 -7552
 key SPACE
 ptr -1408 -7552
@@ -330,17 +341,6 @@ key SPACE
 ptr -1664 -7296
 key SPACE
 ptr -1664 -7552
-key SPACE
-wait 12
-ptr 1408 -6656
-key SPACE
-ptr 1664 -6656
-key SPACE
-ptr 1664 -6400
-key SPACE
-ptr 1408 -6400
-key SPACE
-ptr 1408 -6656
 key SPACE
 wait 12
 ptr 1280 -4864
@@ -357,8 +357,8 @@ ptr 1536 -4867
 key DELETE ctrl
 wait 12
 wait 30
-view 448 3 2286
-ptr 448 3
+view 384 3 2286
+ptr 384 3
 key TAB shift
 key DOWN
 key DOWN
@@ -396,7 +396,7 @@ key DOWN
 text 20
 key ENTER
 key ESC
-ptr 832 -3069
+ptr 704 -3069
 key TAB shift
 key DOWN
 key DOWN
@@ -412,7 +412,7 @@ key DOWN
 text 6
 key ENTER
 key ESC
-ptr 640 -1917
+ptr 512 -1917
 key TAB shift
 text 0
 key ENTER
@@ -424,7 +424,7 @@ key DOWN
 text 1
 key ENTER
 key ESC
-ptr 0 -2173
+ptr -128 -2173
 key TAB shift
 key DOWN
 key DOWN
@@ -478,8 +478,8 @@ key DOWN
 text 20
 key ENTER
 key ESC
-view 704 -6397 2286
-ptr 704 -6397
+view 640 -6397 2286
+ptr 640 -6397
 key TAB shift
 text -24576
 key ENTER
@@ -578,7 +578,7 @@ key DOWN
 text 1
 key ENTER
 key ESC
-ptr -128 -5117
+ptr -128 -5245
 key TAB shift
 text -6144
 key ENTER
@@ -881,7 +881,7 @@ text -1
 key ENTER
 key ESC
 view 1024 768 16384
-ptr 448 1
+ptr 384 1
 key TAB
 text 7
 key ENTER
@@ -900,10 +900,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1600 1
+ptr 1664 1
 key TAB
 text 7
 key ENTER
@@ -956,10 +956,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1151 -128
+ptr 1279 -128
 key TAB
 text 29
 key ENTER
@@ -978,10 +978,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 897 -128
+ptr 769 -128
 key TAB
 text 29
 key ENTER
@@ -992,8 +992,8 @@ key DOWN
 text 8
 key ENTER
 key ESC
-view 832 -3071 65536
-ptr 832 -3071
+view 704 -3071 65536
+ptr 704 -3071
 key TAB
 text 5
 key ENTER
@@ -1017,11 +1017,11 @@ text 6
 key ENTER
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-view 1216 -3071 65536
-ptr 1216 -3071
+view 1344 -3071 65536
+ptr 1344 -3071
 key TAB
 text 5
 key ENTER
@@ -1035,7 +1035,7 @@ text 8
 key ENTER
 key ESC
 view 1024 -1664 8192
-ptr 1279 -1664
+ptr 1407 -1664
 key TAB
 text 5
 key ENTER
@@ -1048,8 +1048,8 @@ key DOWN
 text 8
 key ENTER
 key ESC
-view 1216 -257 65536
-ptr 1216 -257
+view 1344 -257 65536
+ptr 1344 -257
 key TAB
 text 5
 key ENTER
@@ -1073,11 +1073,11 @@ text 6
 key ENTER
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-view 832 -257 65536
-ptr 832 -257
+view 704 -257 65536
+ptr 704 -257
 key TAB
 text 5
 key ENTER
@@ -1091,7 +1091,7 @@ text 8
 key ENTER
 key ESC
 view 1024 -1664 8192
-ptr 769 -960
+ptr 641 -960
 key TAB
 text 5
 key ENTER
@@ -1104,7 +1104,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 769 -1792
+ptr 641 -1792
 key TAB
 text 32
 key ENTER
@@ -1117,7 +1117,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 769 -2496
+ptr 641 -2496
 key TAB
 text 5
 key ENTER
@@ -1130,8 +1130,8 @@ key DOWN
 text 8
 key ENTER
 key ESC
-view 640 -1792 65536
-ptr 640 -1919
+view 512 -1792 65536
+ptr 512 -1919
 key TAB
 text 32
 key ENTER
@@ -1142,7 +1142,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 767 -1792
+ptr 639 -1792
 key TAB
 text 32
 key ENTER
@@ -1153,7 +1153,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 640 -1665
+ptr 512 -1665
 key TAB
 text 32
 key ENTER
@@ -1164,7 +1164,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 513 -1792
+ptr 385 -1792
 key TAB
 text 32
 key ENTER
@@ -1175,8 +1175,8 @@ key DOWN
 text 8
 key ENTER
 key ESC
-view 0 -1792 32768
-ptr 0 -2175
+view -128 -1792 32768
+ptr -128 -2175
 key TAB
 text 6
 key ENTER
@@ -1187,7 +1187,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 511 -2048
+ptr 383 -2048
 key TAB
 text 6
 key ENTER
@@ -1198,7 +1198,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 511 -1792
+ptr 383 -1792
 key TAB
 text 32
 key ENTER
@@ -1209,7 +1209,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 511 -1536
+ptr 383 -1536
 key TAB
 text 6
 key ENTER
@@ -1220,7 +1220,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 0 -1409
+ptr -128 -1409
 key TAB
 text 6
 key ENTER
@@ -1231,7 +1231,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr -511 -1792
+ptr -639 -1792
 key TAB
 text 6
 key ENTER
@@ -1251,10 +1251,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1151 -3200
+ptr 1279 -3200
 key TAB
 text 29
 key ENTER
@@ -1273,10 +1273,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 897 -3200
+ptr 769 -3200
 key TAB
 text 29
 key ENTER
@@ -1288,7 +1288,7 @@ text 8
 key ENTER
 key ESC
 view 1536 -4864 8192
-ptr 704 -6399
+ptr 640 -6399
 key TAB
 key DOWN
 key DOWN
@@ -1305,10 +1305,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 2368 -6399
+ptr 2432 -6399
 key TAB
 key DOWN
 key DOWN
@@ -1335,7 +1335,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 2112 -3329
+ptr 2176 -3329
 key TAB
 key DOWN
 key DOWN
@@ -1352,10 +1352,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 448 -3329
+ptr 384 -3329
 key TAB
 key DOWN
 key DOWN
@@ -1364,7 +1364,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 1 -4096
+ptr 1 -4032
 key TAB
 key DOWN
 key DOWN
@@ -1381,10 +1381,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1 -5760
+ptr 1 -5824
 key TAB
 key DOWN
 key DOWN
@@ -1744,8 +1744,8 @@ key DOWN
 text 8
 key ENTER
 key ESC
-view -128 -4992 65536
-ptr -128 -5119
+view -128 -4992 32768
+ptr -128 -5247
 key TAB
 text 31
 key ENTER
@@ -1764,10 +1764,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr -128 -4865
+ptr -128 -4737
 key TAB
 text 31
 key ENTER
@@ -1786,7 +1786,7 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
 view -1792 -4608 8192
@@ -1801,9 +1801,15 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr -257 -5376
+ptr -257 -5440
 key TAB
 text 5
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 8
 key ENTER
 key ESC
 ptr -257 -4992
@@ -1814,10 +1820,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr -257 -4224
+ptr -257 -4160
 key TAB
 text 5
 key ENTER
@@ -2306,10 +2312,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1663 -6528
+ptr 1791 -6528
 key TAB
 text 30
 key ENTER
@@ -2328,10 +2334,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 1409 -6528
+ptr 1281 -6528
 key TAB
 text 30
 key ENTER
@@ -2381,7 +2387,7 @@ key DOWN
 text 8
 key ENTER
 key ESC
-ptr 2112 -6657
+ptr 2176 -6657
 key TAB
 text 5
 key ENTER
@@ -2400,10 +2406,10 @@ key DOWN
 key DOWN
 key DOWN
 key DOWN
-text 8
+text 16
 key ENTER
 key ESC
-ptr 960 -6657
+ptr 896 -6657
 key TAB
 text 5
 key ENTER
@@ -2545,8 +2551,8 @@ key DOWN
 text 12
 key ENTER
 key ESC
-view 640 -1792 65536
-ptr 640 -1792
+view 512 -1792 65536
+ptr 512 -1792
 key S
 key TAB
 key DOWN
@@ -3547,7 +3553,7 @@ key DOWN
 text 16
 key ENTER
 key ESC
-view 0 -1792 32768
+view -128 -1792 32768
 ptr 0 -1800
 key S
 key TAB
@@ -3933,7 +3939,7 @@ key DOWN
 text 16
 key ENTER
 key ESC
-view 0 -1792 32768
+view -128 -1792 32768
 ptr 0 -1500
 key S
 key TAB
