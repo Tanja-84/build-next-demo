@@ -1,23 +1,24 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #060): every zombie kind
-        speaks with its own voice of the author's ROOFRUN pack (Office, Paramedic, YoungWoman, Soldier, Brute);
-        bullets see a zombie by the model's height, a head shot does x3; the right mouse button aims down the sights
-        (the gun comes up to the eye, the view zooms in, shots are tighter, steps slower); the LONGSHOT sniper rifle
-        has a x4 scope; on top of DEVLOG #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #061): the pack's machete and
+        fire axe — V takes them out (machete, axe, back to the gun); a short click is a light blow (three in a row,
+        click during a blow to chain the next), holding fire winds up a heavy blow, the right mouse button blocks
+        (a fifth of the damage from the front, no grab); both lie in the start bunker of the slice; on top of
+        DEVLOG #060 (zombie voices by kind, head shots, aiming down the sights, sniper scope), #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
         grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the
         engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.js,
         build_next.wasm (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content): roofrun.bntiles (new: 1741 tiles 76..4319 — + 123 aim-down-sights
-         frames from 4096; RLE + LZ, 4.13 MB), roofrun.bnsounds (new: 120 sounds — + 40 zombie voices, 1.81 MB); unchanged:
+content: build/web-release/content (target game_content): roofrun.bntiles (new: 1867 tiles 76..4447 — + 124 machete and
+         axe frames from 4320, items 4002 and 4003; RLE + LZ, 4.55 MB), roofrun.bnsounds (new: 135 sounds — + 15 blade swishes,
+         cuts, chops and blocks, 2.09 MB); unchanged:
          base.bntiles, base.bnsounds, music0..5.bnsounds; the page fetches tiles and sounds before main(), music after
          the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
 sw.js: cmake -DDIR=<this folder> -DSTART=index.html -P cmake/BnWebOffline.cmake (every file of the folder with its SHA-256;
        run it again after any change here, or browsers keep the old copy)
 LICENSE.txt, THIRD-PARTY.txt: LICENSE and THIRD-PARTY.md of the main repository
-slice.journal: build/web-release/slice.journal (edmacro slice, new: five zombie kinds — 67 sprites); the page appends "key F9"
+slice.journal: build/web-release/slice.journal (edmacro slice, new: machete and axe in the start bunker — 69 sprites); the page appends "key F9"
 page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --walkthrough; portals tour: --testmap portals
       --walkthrough --takeover; editor mode: --edit --new-map --edit-macro --macro-speed 4; voxel gallery: --testmap voxels
       --cam 2048,2350,-7000,1536,-30 --orbit; picture: true color adds --renderer truecolor; mod.txt lines "voxel TILE FILE"
@@ -34,6 +35,6 @@ mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:
          (two striders; regenerated for DEVLOG #058: the slice has 4 zombies and the pack guns with ammo); strider.lua —
          DEVLOG #057: machine = true (sparks, no blood)
 checked (2026-12-17, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
-         budget 720 000), smoke PASS (hashes = native: slice 0x70290de5ffbbebbf, portals tour 0xb5b0eae0d7761b95; GPU vs SW8:
+         685 275 of 720 000), smoke PASS (hashes = native: slice 0x3c144d0066a76467, portals tour 0xb5b0eae0d7761b95; GPU vs SW8:
          slice tour 99.92 %, portals tour 99.91 % of pixels, 30 true color views PSNR >= 41.9 dB), net_ws PASS; this page:
          ?mode=slice — 17 enemies, the bot clears the level; no page errors

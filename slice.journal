@@ -4159,6 +4159,49 @@ key DOWN
 text 16
 key ENTER
 key ESC
+view 1024 768 16384
+ptr 1024 650
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 4002
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
+ptr 1650 450
+key S
+key TAB
+key DOWN
+key DOWN
+key DOWN
+text 4003
+key ENTER
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 32
+key ENTER
+key DOWN
+text 16
+key ENTER
+key ESC
 view 1536 -4864 8192
 ptr 1100 -5600
 key S
