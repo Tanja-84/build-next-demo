@@ -1,17 +1,16 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #059): the hero of the
-        author's ROOFRUN pack is the player's own body — seen in mirrors, through portals and by other players
-        (162 frames by state and the gun in hand: stand, run, crouch, fire, in the air, kick, death); five zombie
-        kinds (Office, a runner, a sprinter, a tough soldier, a heavy brute that charges) with running, a grab
-        (holds and bites the neck; E, fire or F shove it off) and a stumble when shoved off; five zombies on the slice;
-        on top of DEVLOG #058 (guns and grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies),
-        #054, #053, #052 (the engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11,
-        M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #060): every zombie kind
+        speaks with its own voice of the author's ROOFRUN pack (Office, Paramedic, YoungWoman, Soldier, Brute);
+        bullets see a zombie by the model's height, a head shot does x3; the right mouse button aims down the sights
+        (the gun comes up to the eye, the view zooms in, shots are tighter, steps slower); the LONGSHOT sniper rifle
+        has a x4 scope; on top of DEVLOG #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
+        grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the
+        engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.js,
         build_next.wasm (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
-content: build/web-release/content (target game_content): roofrun.bntiles (new: 1618 tiles 76..4001 — + the hero and
-         five zombie kinds; RLE + LZ, 3.83 MB), content.txt; unchanged: roofrun.bnsounds (80 sounds, 1.24 MB),
+content: build/web-release/content (target game_content): roofrun.bntiles (new: 1741 tiles 76..4319 — + 123 aim-down-sights
+         frames from 4096; RLE + LZ, 4.13 MB), roofrun.bnsounds (new: 120 sounds — + 40 zombie voices, 1.81 MB); unchanged:
          base.bntiles, base.bnsounds, music0..5.bnsounds; the page fetches tiles and sounds before main(), music after
          the start (content.txt order);
          ?content=0 — procedural tiles and synthesized sound
@@ -34,7 +33,7 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
 mod map: strider_slice.bnmap = bnmaptool gen slice + bnmaptool sprite 1000:4400:-5200:1024:48 1000:2300:-8300:512:48
          (two striders; regenerated for DEVLOG #058: the slice has 4 zombies and the pack guns with ammo); strider.lua —
          DEVLOG #057: machine = true (sparks, no blood)
-checked (2026-12-17, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37, smoke PASS
-         (hashes = native: slice 0x9af2784fcec0d0df, portals tour 0xb5b0eae0d7761b95; GPU vs SW8: slice tour 99.93 %,
-         portals tour 99.91 % of pixels, 30 true color views PSNR >= 41.9 dB), net_ws PASS; this page: ?mode=slice —
-         17 enemies (five zombie kinds), the bot clears the level; no page errors
+checked (2026-12-17, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
+         budget 720 000), smoke PASS (hashes = native: slice 0x70290de5ffbbebbf, portals tour 0xb5b0eae0d7761b95; GPU vs SW8:
+         slice tour 99.92 %, portals tour 99.91 % of pixels, 30 true color views PSNR >= 41.9 dB), net_ws PASS; this page:
+         ?mode=slice — 17 enemies, the bot clears the level; no page errors
