@@ -49,7 +49,7 @@
     body.tour #about { display: none; }
     body.classic #stage { width: min(100%, calc((100svh - 250px) * 4 / 3)); aspect-ratio: 4 / 3; }
     @media (pointer: fine) { body.tour #stage { width: min(100%, calc((100svh - 310px) * 16 / 9)); } }
-    @media (pointer: coarse) { #keys, #fsbtn { display: none !important; } }
+    @media (pointer: coarse) { #keys { display: none !important; } }   /* DEVLOG #068: «во весь экран» — и на телефоне */
     @media (orientation: landscape) and (max-height: 520px) {
       header, #about { display: none; }
       #stage { width: min(100%, calc((100svh - 62px) * 16 / 9)); }
@@ -64,7 +64,7 @@
   <p id="about">Свой движок в духе Build (как в Duke Nukem 3D), собранный в WebAssembly. Меню — на самой картинке, как
     в игре: <b>Games</b> — все режимы (играть, бот проходит уровень, порталы, мод, воксели, уровень собирается сам,
     сеть, «Мастерская», редактор), <b>Settings</b> — разрешение, ограничение 60 кадров, обзор, мышь, субтитры,
-    <b>Controls</b> — клавиши. Стрелки и <kbd>Enter</kbd> или мышь; на телефоне — касание. На телефоне лучше
+    <b>Controls</b> — клавиши, <b>Fullscreen</b> — во весь экран. Стрелки и <kbd>Enter</kbd> или мышь; на телефоне — касание. На телефоне лучше
     смотреть горизонтально.</p>
 
   <div id="stage">
@@ -192,7 +192,7 @@
     }
     function go(mode) {
       if (!MODES[mode]) { console.error('[demo] no mode ' + mode + ' in a browser'); mode = 'title'; }
-      var q = [mode === 'title' ? '' : 'mode=' + mode, GFX === 'tc' ? 'gfx=tc' : ''].filter(Boolean).join('&');
+      var q = [mode === 'title' ? '' : 'mode=' + mode, GFX ? 'gfx=' + GFX : ''].filter(Boolean).join('&');
       history.replaceState(null, '', q ? '?' + q : location.pathname);
       start(mode);
     }
@@ -240,9 +240,9 @@
       $('end').hidden = false;
     }
 
-    /* картинка: по умолчанию — из настроек (Settings → Resolution, F4 запоминается); ?gfx=tc — сразу true color на
-       видеокарте (1278×720) */
-    var GFX = new URLSearchParams(location.search).get('gfx') === 'tc' ? 'tc' : 'sw8';
+    /* картинка: по умолчанию — из настроек (Settings → Resolution, F4 запоминается; DEVLOG #068: впервые — true color
+       1278×720); ?gfx=tc — сразу true color, ?gfx=classic — сразу классика 426×240 */
+    var GFX = (function (g) { return g === 'tc' || g === 'classic' ? g : ''; })(new URLSearchParams(location.search).get('gfx'));
 
     function start(mode) {
       reset();
@@ -258,6 +258,7 @@
       if (MODE === 'build' || cfg.editor) document.body.classList.add('classic');     /* редактор — кадр 640×400, 4:3 */
       var args = cfg.args.slice();
       if (GFX === 'tc') args.push('--renderer', 'truecolor');
+      else if (GFX === 'classic') args.push('--renderer', 'sw8');
       if (new URLSearchParams(location.search).get('fps')) args.push('--fps');   /* счётчик кадров сразу */
       $('loading').hidden = false;
       $('mode').textContent = cfg.title;
@@ -293,17 +294,19 @@
       if (cfg.menu) {                                /* главное меню движка: стрелки, Enter, мышь — ему */
         $('mode').textContent = 'главное меню: стрелки и Enter или мышь';
         $('canvas').setAttribute('tabindex', '0');
+        $('fsbtn').hidden = !FS_OK;                  /* DEVLOG #068: и с главного экрана — во весь экран */
       }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
         $('keys').hidden = false;
-        $('fsbtn').hidden = false;
+        $('fsbtn').hidden = !FS_OK;
         $('canvas').setAttribute('tabindex', '0');
       }
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
         arguments: args,
+        onFullscreen: toggleFullscreen,              /* DEVLOG #068: пункт «Fullscreen» главного меню движка */
         preRun: [function () {
           /* сохранения (F6/F7, ячейки меню) и settings.cfg — в IndexedDB, переживают перезагрузку; редактору не нужны */
           if (MODE === 'build' || MODE === 'editor') return;
@@ -439,11 +442,16 @@
       leave(function () { go(m); });
     });
     $('menubtn').addEventListener('click', function () { leave(); });
-    $('fsbtn').addEventListener('click', function () {
-      var el = $('stage');
-      if (el.requestFullscreen) el.requestFullscreen();
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    });
+    /* во весь экран — блок с картинкой; DEVLOG #068: и пункт «Fullscreen» главного меню движка (Module.onFullscreen);
+       повторно — назад */
+    function toggleFullscreen() {
+      var d = document, el = $('stage');
+      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+      var f = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (f) { var r = f.call(el); if (r && r.catch) r.catch(function () {}); }
+    }
+    var FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    $('fsbtn').addEventListener('click', toggleFullscreen);
     /* во весь экран — счётчик кадров на картинке (рисует движок, поверх кадра); на выходе — как было */
     var fpsBefore = 0;
     function fullscreenChanged() {

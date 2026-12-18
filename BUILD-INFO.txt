@@ -1,10 +1,11 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-17, DEVLOG #067): the mouse counts
-        too — moving it or clicking resets the 10 s of the autoplay and takes the control back from the bot (playing with
-        the mouse alone the bot no longer takes over); "Games" and "Main menu" pulse white <-> red like PLAY THE LEVEL
-        STRIDER; the editor always shows "MAIN MENU - F10" bottom right with the same pulse; the bot runs where nobody
-        is left around and is careful again when it sees or knows of an enemy (the slice in 1:46 instead of 2:46); on top of
-        DEVLOG #066 (PLAY THE LEVEL STRIDER first in Games, autoplay, the careful bot, no vertical autoaim, the sky over
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-18, DEVLOG #068): in a browser the
+        picture starts in true color 1278x720 (settings version 3; WebGL drawn by the processor - SwiftShader, llvmpipe,
+        Microsoft Basic Render - keeps the classic 426x240; F4 switches, the choice is kept); "MAIN MENU - F10" in the
+        editor is a button: a click opens the editor menu with the cursor on Main menu; the engine's main menu in a
+        browser has "Fullscreen" (the page's fullscreen, again - back); on top of DEVLOG #067 (the mouse resets the
+        autoplay, "Games" and "Main menu" pulse, "MAIN MENU - F10" in the editor, the bot runs where it is clear),
+        #066 (PLAY THE LEVEL STRIDER first in Games, autoplay, the careful bot, no vertical autoaim, the sky over
         the hub teleport), #065 (BREACH-12 in the slice, red-dot sights, muzzle flash when aiming, the hero in the mirror),
         #064 (guns in every mode, the hero in the gallery, lamps and barrels as targets),
         #063 (wider doors and corridors), #062 (crawling zombies that grab the leg), #061 (machete and fire axe),
@@ -35,14 +36,15 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       mode "title" (--title --testmap voxels --cam ... --orbit: the engine's main menu), Module.onStartMode(id) starts
       the next mode (DEVLOG #066: mode "play" removed, "strider" = --mod /mods/strider --autoplay 10, the page line shows
       who plays from "[bn] autoplay:" lines — DEVLOG #067: the keyboard and the mouse count; --host-menu no longer passed),
-      "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor
+      "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor; DEVLOG #068: ?gfx=classic →
+      --renderer sw8, without ?gfx= the view comes from settings.cfg (the first time - true color, or classic on a
+      software WebGL); "⛶ во весь экран" also on the main screen and on phones that can do it; Module.onFullscreen
+      = the same toggle for the engine's "Fullscreen" item
 mod map: strider_slice.bnmap = the main build's one: bnmaptool gen slice + bnmaptool sprite 1000:1600:-5500:512:48
          1000:4400:-5200:1024:48 1000:2300:-8300:512:48 (three striders; regenerated for DEVLOG #066: the sky over the
          teleport pad P3); strider.lua — DEVLOG #057: machine = true (sparks, no blood)
-checked (2026-12-17, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
-         693 856 of 720 000), smoke PASS (hashes = native: slice 0xbb313e5e2685a461 in 6397 ticks, portals tour
-         0x13a9f94332a3c90d; editor slice 0x1ab5614b1cd7180b; 70 WebGL2 views PSNR >= 38.9 dB), net_ws PASS; native
-         --gpu-check: slice tour 99.96 %, portals tour 99.94 % of pixels; this page: ?mode=strider — 76 sprites,
-         22 enemies (strider 3), the bot plays after 10 s without keys or mouse (tick 599), the page line
-         "PLAY THE LEVEL STRIDER: играет бот", a key gives the control back ("играете вы"); ?mode=title, ?mode=slice,
-         ?mode=editor — no page errors
+checked (2026-12-18, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
+         694 870 of 720 000), smoke PASS (hashes = native: slice 0xbb313e5e2685a461 in 6397 ticks, portals tour
+         0x13a9f94332a3c90d; editor slice 0x1ab5614b1cd7180b; 70 WebGL2 views PSNR >= 38.9 dB; first run version = 3,
+         renderer = classic on SwiftShader), net_ws PASS; this page: ?mode=strider — the bot plays after 10 s without
+         keys or mouse; ?mode=title (the "⛶" button shown, Fullscreen item), ?mode=slice, ?mode=editor — no page errors
