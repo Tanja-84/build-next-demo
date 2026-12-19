@@ -97,7 +97,10 @@
     поворачивается сама, клавиша или мышь — управление вам. <b>F4</b> на ходу — большее разрешение (true color
     1278×720 на видеокарте, ещё раз — обратно), <b>F8</b> — счётчик кадров. <b>Esc</b> в игре — меню: первым пунктом
     <b>Main menu</b> — назад в главное меню, потом пауза, сохранения, настройки, клавиши; в редакторе и «Мастерской»
-    меню — <b>F10</b>. <b>F6</b> / <b>F7</b> — быстро сохранить / загрузить. Сохранения и настройки остаются в
+    меню — <b>F10</b>. «⛶ во весь экран» (или пункт <b>Fullscreen</b> меню) — во всех режимах, и в редакторе; переходы
+    между играми его не сбрасывают. Во весь экран короткий <kbd>Esc</kbd> — меню, держать <kbd>Esc</kbd> — выйти (Chrome,
+    Edge); в Firefox и Safari <kbd>Esc</kbd> выходит сразу — меню там и по <kbd>F10</kbd>. <b>F6</b> / <b>F7</b> — быстро
+    сохранить / загрузить. Сохранения и настройки остаются в
     браузере. После первого визита демо открывается и без интернета, его можно установить как приложение. Звук
     включится после касания экрана.</p>
 
@@ -181,6 +184,7 @@
        экземпляр движка в этой же вкладке, без перезагрузки страницы. */
     function reset() {
       CUR = null;
+      fpsSet = false;
       MODE = null;
       clearInterval(statTimer);
       if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
@@ -294,14 +298,15 @@
       if (cfg.menu) {                                /* главное меню движка: стрелки, Enter, мышь — ему */
         $('mode').textContent = 'главное меню: стрелки и Enter или мышь';
         $('canvas').setAttribute('tabindex', '0');
-        $('fsbtn').hidden = !FS_OK;                  /* DEVLOG #068: и с главного экрана — во весь экран */
       }
       if (cfg.takeover || cfg.freecam) {
         document.body.classList.add('tour');
         $('keys').hidden = false;
-        $('fsbtn').hidden = !FS_OK;
         $('canvas').setAttribute('tabindex', '0');
       }
+      /* DEVLOG #068–#069: «во весь экран» — в каждом режиме (и в редакторе, и в «Мастерской»); включённый остаётся при
+         смене режима: следующий движок стартует в том же блоке страницы */
+      $('fsbtn').hidden = !FS_OK;
       var t0 = 0;
       window.Module = {
         canvas: $('canvas'),
@@ -424,6 +429,10 @@
           clearInterval(statTimer);
           statTimer = setInterval(function () {
             if (typeof Module._bn_debug_tick !== 'function') return;   /* следующий режим ещё грузится */
+            if (!fpsSet && fsNow() && Module._bn_debug_tick() > 0) {   /* DEVLOG #069: режим начался во весь экран — */
+              fpsBefore = Module._bn_debug_set_fps_overlay(1);          /* счётчик кадров, как при входе в полный экран */
+              fpsSet = true;
+            }
             var s = Module._bn_debug_tick() / 60;
             $('time').textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
             $('fps').textContent = Module._bn_debug_fps();
@@ -442,22 +451,30 @@
       leave(function () { go(m); });
     });
     $('menubtn').addEventListener('click', function () { leave(); });
-    /* во весь экран — блок с картинкой; DEVLOG #068: и пункт «Fullscreen» главного меню движка (Module.onFullscreen);
-       повторно — назад */
+    /* во весь экран — блок с картинкой; DEVLOG #068: и пункт «Fullscreen» меню движка (Module.onFullscreen; DEVLOG #069:
+       в главном меню, в меню игры и редактора, в Settings); повторно — назад */
+    function fsNow() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
     function toggleFullscreen() {
       var d = document, el = $('stage');
-      if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+      if (fsNow()) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
       var f = el.requestFullscreen || el.webkitRequestFullscreen;
       if (f) { var r = f.call(el); if (r && r.catch) r.catch(function () {}); }
     }
     var FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
     $('fsbtn').addEventListener('click', toggleFullscreen);
     /* во весь экран — счётчик кадров на картинке (рисует движок, поверх кадра); на выходе — как было */
-    var fpsBefore = 0;
+    var fpsBefore = 0, fpsSet = false;               /* fpsSet — счётчик этого экземпляра движка уже включён */
     function fullscreenChanged() {
+      /* DEVLOG #069: во весь экран Esc — игре и редактору (меню, отмена), а не браузеру: Keyboard Lock (Chrome, Edge,
+         Opera); выйти — держать Esc или пункт Fullscreen. Firefox и Safari Esc отдают себе — меню в игре там и по F10. */
+      var kb = navigator.keyboard;
+      if (kb && kb.lock) {
+        if (fsNow()) { var p = kb.lock(['Escape']); if (p && p.catch) p.catch(function () {}); }
+        else kb.unlock();
+      }
       if (!window.Module || !Module._bn_debug_set_fps_overlay) return;
-      if (document.fullscreenElement || document.webkitFullscreenElement) fpsBefore = Module._bn_debug_set_fps_overlay(1);
-      else Module._bn_debug_set_fps_overlay(fpsBefore);
+      if (fsNow()) { if (!fpsSet) fpsBefore = Module._bn_debug_set_fps_overlay(1); fpsSet = true; }
+      else { Module._bn_debug_set_fps_overlay(fpsBefore); fpsSet = false; }
     }
     document.addEventListener('fullscreenchange', fullscreenChanged);
     document.addEventListener('webkitfullscreenchange', fullscreenChanged);

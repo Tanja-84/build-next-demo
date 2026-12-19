@@ -1,17 +1,19 @@
 Build-Next web demo
-source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-18, DEVLOG #068): in a browser the
-        picture starts in true color 1278x720 (settings version 3; WebGL drawn by the processor - SwiftShader, llvmpipe,
-        Microsoft Basic Render - keeps the classic 426x240; F4 switches, the choice is kept); "MAIN MENU - F10" in the
-        editor is a button: a click opens the editor menu with the cursor on Main menu; the engine's main menu in a
-        browser has "Fullscreen" (the page's fullscreen, again - back); on top of DEVLOG #067 (the mouse resets the
-        autoplay, "Games" and "Main menu" pulse, "MAIN MENU - F10" in the editor, the bot runs where it is clear),
-        #066 (PLAY THE LEVEL STRIDER first in Games, autoplay, the careful bot, no vertical autoaim, the sky over
-        the hub teleport), #065 (BREACH-12 in the slice, red-dot sights, muzzle flash when aiming, the hero in the mirror),
-        #064 (guns in every mode, the hero in the gallery, lamps and barrels as targets),
-        #063 (wider doors and corridors), #062 (crawling zombies that grab the leg), #061 (machete and fire axe),
-        #060 (zombie voices by kind, head shots, aiming down the sights, sniper scope), #059 (the hero in the mirror, zombies that run and grab), #058 (guns and
-        grenade), #057 (blood and hits), #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the
-        engine's own main menu), #051, #050, #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
+source: private main repository, branch claude/pensive-brahmagupta-aepb7z (2026-12-19, DEVLOG #069): subtitles are off by
+        default in a browser (settings version 4: a browser file with subtitles = 1 is switched off once); the page's
+        fullscreen stays on when the mode changes - SDL3 no longer drops it when the engine closes its window and opens
+        the next one; "⛶ во весь экран" in every mode (the editor and the Workshop too), "Fullscreen" in the game menu,
+        the editor menu and Settings; in fullscreen Esc goes to the game (Keyboard Lock; hold Esc - leave), F10 - the
+        game menu too; on top of DEVLOG #068 (true color 1278x720 by default in a browser, the editor's
+        "MAIN MENU - F10" is a button, "Fullscreen" on the main screen), #067 (the mouse resets the autoplay, "Games"
+        and "Main menu" pulse, the bot runs where it is clear), #066 (PLAY THE LEVEL STRIDER first in Games, autoplay,
+        the careful bot, no vertical autoaim, the sky over the hub teleport), #065 (BREACH-12 in the slice, red-dot
+        sights, muzzle flash when aiming, the hero in the mirror), #064 (guns in every mode, the hero in the gallery,
+        lamps and barrels as targets), #063 (wider doors and corridors), #062 (crawling zombies that grab the leg),
+        #061 (machete and fire axe), #060 (zombie voices by kind, head shots, aiming down the sights, sniper scope),
+        #059 (the hero in the mirror, zombies that run and grab), #058 (guns and grenade), #057 (blood and hits),
+        #056 (the pack's pistol, kick, shove, zombies), #054, #053, #052 (the engine's own main menu), #051, #050,
+        #049 (M14 "Workshop"), #048, M12, base content, M11, M10, M9
 engine: build/web-release (Emscripten 7.0.1, -sMODULARIZE=1: factory createBuildNext): build_next.wasm,
         build_next.js (new); unchanged: offline.js, icon.svg, icon-192.png,
         icon-512.png; manifest.webmanifest — the engine's one with start_url "./" and the demo name
@@ -39,12 +41,16 @@ page: index.html (phone and desktop page, stage 16:9, editor 4:3; bot plays: --w
       "☰ Главное меню" → the engine's main menu, ?gfx=tc → --renderer truecolor; DEVLOG #068: ?gfx=classic →
       --renderer sw8, without ?gfx= the view comes from settings.cfg (the first time - true color, or classic on a
       software WebGL); "⛶ во весь экран" also on the main screen and on phones that can do it; Module.onFullscreen
-      = the same toggle for the engine's "Fullscreen" item
+      = the same toggle for the engine's "Fullscreen" item; DEVLOG #069: the button in every mode, the next engine
+      starts inside the same #stage (fullscreen stays), navigator.keyboard.lock(['Escape']) while in fullscreen,
+      the frame counter of a mode started in fullscreen is switched on like on entering it
 mod map: strider_slice.bnmap = the main build's one: bnmaptool gen slice + bnmaptool sprite 1000:1600:-5500:512:48
          1000:4400:-5200:1024:48 1000:2300:-8300:512:48 (three striders; regenerated for DEVLOG #066: the sky over the
          teleport pad P3); strider.lua — DEVLOG #057: machine = true (sparks, no blood)
-checked (2026-12-18, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
-         694 870 of 720 000), smoke PASS (hashes = native: slice 0xbb313e5e2685a461 in 6397 ticks, portals tour
-         0x13a9f94332a3c90d; editor slice 0x1ab5614b1cd7180b; 70 WebGL2 views PSNR >= 38.9 dB; first run version = 3,
-         renderer = classic on SwiftShader), net_ws PASS; this page: ?mode=strider — the bot plays after 10 s without
-         keys or mouse; ?mode=title (the "⛶" button shown, Fullscreen item), ?mode=slice, ?mode=editor — no page errors
+checked (2026-12-19, Chromium, SwiftShader): engine checks — build_all: core 36/36, native 50/50, web 37/37 (web_size
+         695 107 of 720 000), smoke PASS (hashes = native: slice 0xbb313e5e2685a461 in 6397 ticks, portals tour
+         0x13a9f94332a3c90d; editor slice 0x1ab5614b1cd7180b; 70 WebGL2 views PSNR >= 38.9 dB; first run version = 4,
+         subtitles = 0; a version 3 file with subtitles = 1 -> 4, off), net_ws PASS; this page: main screen ->
+         Fullscreen -> PLAY THE LEVEL STRIDER -> F10 / Esc menu -> Main menu -> Level editor -> F10 -> Main menu ->
+         Fullscreen off: fullscreen kept on every step, one page load, no page errors; ?mode=strider — the bot plays
+         after 10 s; ?mode=title, ?mode=slice, ?mode=editor — no page errors
